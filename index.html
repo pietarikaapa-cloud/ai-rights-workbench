@@ -3,95 +3,145 @@
 <head>
 <meta charset="utf-8">
 <!-- Privacy: the browser blocks every outgoing request except the YouTube and Vimeo players, which load only when someone adds such a link. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src blob: data:; media-src blob:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src blob: data:; media-src blob:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>AI rights workbench</title>
-<meta name="claude:search" content="A classroom tool on media, generative AI and intellectual property. Students open an image, audio, video or text, or add a YouTube link, then highlight parts of it and say what they are. Each highlight is coloured by legal risk and linked to the UK and EU rules that apply. Printing-ink colours on white, like an annotated proof.">
+<meta name="claude:search" content="An interactive classroom tool on media, generative AI and intellectual property. Students drag stickers such as music, logo, face or AI onto a picture, video, article or YouTube link, guess how risky each one is, and watch lines light up to the UK and EU laws involved. Bright cyan cutting-mat look with die-cut stickers.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f3f3f3);--soft:light-dark(#f0f0ee,#222);--line:light-dark(#8a8a8a,#777);--mute:light-dark(#555,#b5b5b5);--cy:#3cc4ea;--ye:#ffdc1f;--ma:#c4005c}
+@font-face{font-family:Poster;src:url(data:font/woff2;base64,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) format("woff2");font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f4f4f4);--mat:light-dark(#3cc4ea,#0c4152);--grid:light-dark(#ffffff55,#ffffff14);--tile:light-dark(#fff,#1b1b1b);--soft:light-dark(#efefec,#2a2a2a);--mute:light-dark(#555,#bbb);--ye:#ffdc1f;--ma:#c4005c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
-.inks{height:12px;background:linear-gradient(90deg,var(--cy) 27%,var(--ma) 0 45%,var(--ye) 0 55%,var(--ink) 0)}
-main,footer{max-width:1360px;margin:auto;padding:0 max(16px,3vw)}
-h1{font-size:clamp(28px,3.2vw,40px);line-height:1.05;letter-spacing:-.02em;margin:18px 0 4px}
-h2{font-size:20px;line-height:1.2;margin:0 0 10px}h3{font-size:16px;margin:0 0 4px}p{margin:0 0 10px}
-a{color:inherit;text-underline-offset:3px}.mute{color:var(--mute);font-size:14px}
-button,select,textarea,input{font:inherit;color:inherit}
-button,.file{display:inline-flex;align-items:center;min-height:44px;padding:6px 13px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
-button:hover,.file:hover{background:var(--soft)}
-.main,.main:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-:focus-visible,.file:focus-within{outline:3px solid var(--ma);outline-offset:2px}
-.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
-select,textarea,input[type=text],input[type=url]{width:100%;min-height:44px;padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);border-radius:0}
-label b{display:block;margin-bottom:3px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 6px}
-#linkform{display:flex;flex:1 1 320px;gap:8px}
-#linkform button{flex:none}#textform{margin:8px 0}#textform button{margin-top:8px}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px}
-.bench{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:30px;align-items:start}
-#stage{position:relative;background:var(--soft);width:fit-content;max-width:100%;margin:0 auto}
-#stage.wide{width:100%}
-#stage>img,#stage>video{display:block;max-width:100%;max-height:68vh}
-#stage>audio{display:block;width:100%;padding:24px 12px}
-#stage>iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
-.card{padding:26px 18px;overflow-wrap:anywhere}
-#text{white-space:pre-wrap;padding:18px 20px;font-size:18px;line-height:1.75}
-#text mark{padding:3px 2px;cursor:pointer}
-#text mark::before{content:attr(data-n);font-size:12px;font-weight:700;margin-right:4px;padding:1px 5px;background:#111;color:#fff}
-#pad{position:absolute;inset:0;pointer-events:none}
-#pad.on{pointer-events:auto;cursor:crosshair;touch-action:none;outline:4px dashed var(--ma);outline-offset:-4px}
-.box{position:absolute;border:4px solid;background:none!important;padding:0;min-height:0;display:block;pointer-events:auto}
-#pad.on .box{pointer-events:none}
-.box i{position:absolute;left:-4px;top:-4px;font:700 14px/24px Arial,sans-serif;min-width:26px;text-align:center}
-.box.l0{border-color:#fff;box-shadow:0 0 0 2px #111}.box.l1{border-color:var(--ye);box-shadow:0 0 0 1px #111}.box.l2{border-color:var(--ma);box-shadow:0 0 0 1px #fff}
-.box.sel{outline:3px solid #111;outline-offset:3px}.box.dim,mark.dim{opacity:.25}
-.l0{background:light-dark(#e6e6e3,#333);color:var(--ink)}.l1{background:var(--ye);color:#111}.l2{background:var(--ma);color:#fff}
-.box.l0 i{background:#fff;color:#111}.box.l1 i{background:var(--ye);color:#111}.box.l2 i{background:var(--ma);color:#fff}
-#marks{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-#marks button{border:0}#marks button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}#marks .l0:hover{background:light-dark(#dadad6,#444)}#marks .l1:hover{background:#ffe75c}#marks .l2:hover{background:#a8004f}
-.edit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.find{margin-bottom:14px}.find .hd{padding:9px 13px;font-weight:700}.find .bd{padding:10px 0 0}
-.find ul{margin:0;padding:0;list-style:none}.find li{margin-bottom:7px;font-size:15px}
-.ask{background:var(--soft);padding:12px 14px;font-weight:600}
-section{margin-top:34px;border-top:4px solid var(--ink);padding-top:14px}
-#laws{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
-#laws button{display:block;text-align:left;height:100%;width:100%}#laws button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-#laws small{display:block;font-size:14px}
-#say{min-height:23px}
-footer{padding-block:22px 40px}
-@media(max-width:900px){.bench{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.edit{grid-template-columns:minmax(0,1fr)}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 "Helvetica Neue",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Poster,"Arial Black",Arial,sans-serif;font-weight:400;line-height:1.08}
+h1{font-size:clamp(26px,2.3vw,34px);margin:0}h2{font-size:21px;margin:0}
+p{margin:0}a{color:inherit;text-underline-offset:3px}.mute{color:var(--mute);font-size:14px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+svg.i{width:1em;height:1em;fill:currentColor;display:block;flex:none}
+:focus-visible{outline:3px solid var(--ma);outline-offset:3px}
+.wrap{max-width:1400px;margin:auto;padding:0 max(16px,2.4vw)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:24px;background:var(--tile);font-weight:600;position:relative;overflow:hidden}
+.btn:hover{background:var(--soft)}.btn[aria-pressed=true],.btn.on{background:var(--ink);color:var(--bg)}
+.btn input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}.btn:focus-within{outline:3px solid var(--ma);outline-offset:3px}
+/* choose */
+header{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;padding-block:10px!important}
+header p{text-wrap:balance;margin-top:3px;font-size:15px}header>div:first-child{flex:1 1 380px}
+.choose{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.thumb{width:92px;height:64px;padding:0;border:3px solid var(--tile);outline:2px solid var(--ink);border-radius:6px;overflow:hidden;position:relative;background:#fff;transition:transform .15s}
+.thumb:hover{transform:rotate(-2deg) scale(1.06)}.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb span{position:absolute;inset:auto 0 0;background:#111;color:#fff;font-size:13px;padding:1px 4px}
+.thumb[aria-pressed=true]{outline:4px solid var(--ma)}
+.adder{background:var(--soft);padding:14px 0}.adder form{display:flex;gap:8px;align-items:flex-start}
+.adder input,.adder textarea,.edit input{flex:1;width:100%;min-height:44px;padding:9px 14px;border:2px solid var(--ink);border-radius:10px;background:var(--bg)}
+/* bench */
+#bench{background:var(--mat);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;padding-block:12px 18px;position:relative}
+.cols{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) minmax(0,270px);gap:12px clamp(20px,4vw,64px);align-items:start}
+#tray{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}
+.stk{border:0;background:none;width:108px;padding:0;touch-action:none;user-select:none;-webkit-user-select:none;color:light-dark(#111,#fff);font-size:14px;font-weight:600;line-height:1.15;cursor:grab}
+.disc{display:grid;place-items:center;border-radius:50%;background:#fff;color:#111;box-shadow:0 0 0 2px #111,3px 4px 0 2px #0005}
+.stk .disc{width:50px;height:50px;font-size:29px;margin:3px auto 7px;transition:transform .15s}
+.stk:hover .disc{transform:translateY(-4px) rotate(-7deg)}.stk[aria-pressed=true] .disc{background:#111;color:#fff;transform:scale(1.12)}
+#ghost{position:fixed;z-index:50;width:66px;height:66px;font-size:38px;margin:-33px 0 0 -33px;pointer-events:none;transform:rotate(-8deg) scale(1.1)}
+#stage{position:relative;width:fit-content;max-width:100%;margin:auto;background:var(--tile);border:8px solid #fff;box-shadow:5px 7px 0 #0004}
+#stage.wide{width:100%}#stage.hot{outline:5px dashed var(--ma);outline-offset:4px}
+#content img,#content video{display:block;max-width:100%;max-height:max(215px,calc(100vh - 500px))}
+#content audio{display:block;width:100%;padding:34px 14px}
+#content iframe{display:block;width:100%;aspect-ratio:16/9;max-height:max(215px,calc(100vh - 500px));border:0}
+#text{white-space:pre-wrap;padding:20px 24px;font:18px/1.7 Georgia,"Times New Roman",serif;max-height:max(215px,calc(100vh - 500px));overflow:auto}
+#text mark{cursor:pointer;padding:3px 2px;transition:opacity .2s}#text .disc{display:inline-grid;width:30px;height:30px;font-size:18px;vertical-align:middle;margin:0 6px 0 2px;user-select:none}
+#pad{position:absolute;inset:0;overflow:hidden;pointer-events:none}#stage.arm #pad{pointer-events:auto;cursor:copy}
+.zone{position:absolute;pointer-events:auto;cursor:grab;touch-action:none;border-radius:8px}
+.zone .disc{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;font-size:30px}
+.zone.sel{z-index:2;border:4px solid #fff;box-shadow:0 0 0 2px #111,0 0 0 3000px #0008}.zone.sel .disc{left:0;top:0;margin:-6px}.zone:not(.sel){z-index:3}
+.zone b{position:absolute;right:-2px;bottom:-2px;width:26px;height:26px;background:#fff;border:2px solid #111;border-radius:50%;cursor:nwse-resize;touch-action:none}
+.q0{background:#fff!important;color:#111!important}.q1{background:var(--ye)!important;color:#111!important}.q2{background:var(--ma)!important;color:#fff!important}
+.qx{background:#111!important;color:#fff!important}.disc.qx{box-shadow:0 0 0 3px #fff,0 0 0 5px #111}
+.pop{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}@keyframes pop{0%{transform:scale(.2) rotate(-25deg)}100%{transform:none}}
+.wig{animation:wig 1.8s ease-in-out infinite}@keyframes wig{0%,80%,100%{transform:none}85%{transform:rotate(-12deg)}92%{transform:rotate(12deg)}}
+#strip{display:flex;flex-wrap:wrap;gap:12px;padding:12px;min-height:76px;align-items:center}
+#strip button{border:0;background:none;display:flex;align-items:center;gap:8px;font-weight:700;padding:0}#strip .disc{width:48px;height:48px;font-size:28px}
+#strip [aria-pressed=true] .disc{outline:4px solid var(--ink);outline-offset:4px}
+/* sides */
+.side{display:grid;gap:8px}
+.side h2{color:light-dark(#111,#fff)}
+.verdict{background:var(--tile);border:2px solid #111;border-radius:10px;padding:10px 14px;min-height:150px}
+.verdict .big{font-size:23px;margin-bottom:6px}.verdict h3{font-size:16px;margin:0 0 4px}.verdict p{font-size:15px}
+.law{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:6px 10px;border:2px solid #111;border-radius:10px;text-align:left;font-weight:600;background:var(--tile);color:var(--ink);opacity:.38;transition:opacity .3s,transform .2s}
+.law svg{font-size:26px}.law.lit{opacity:1}.law.lit:hover{transform:scale(1.03)}.law[aria-expanded=true]{border-width:4px;padding:4px 8px}
+.law span{margin-left:auto;font-size:13px;font-weight:400;text-decoration:underline}
+.more{background:var(--tile);color:var(--ink);border:2px solid #111;border-radius:10px;padding:10px 14px;font-size:14.5px;display:grid;gap:8px}
+#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#wires path{fill:none;stroke-linecap:round}
+/* middle controls */
+.edit{position:relative;z-index:5;background:var(--tile);border:2px solid #111;border-radius:12px;margin-top:12px;padding:10px 14px;display:grid;gap:8px}
+.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.line .grow{flex:1 1 160px;font-weight:700}
+.guess button:last-child{flex:0 0 auto}.guess button{padding-inline:11px;flex:1 0 auto;justify-content:center;border-color:#111}
+.guess .q0:hover,.guess .q1:hover,.guess .q2:hover{filter:brightness(.92)}
+#info{margin-top:10px;color:light-dark(#111,#eee);font-size:14px}
+/* dock */
+#dock{position:sticky;bottom:0;z-index:20;background:var(--bg);border-top:4px solid var(--ink);padding-block:8px 10px}
+#dock .wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#dock strong{display:block;font-size:15px;margin-bottom:5px}.set{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.set button{border:2px solid var(--ink);border-radius:10px;background:var(--tile);padding:5px 4px;min-height:52px;font-size:14px;font-weight:600;line-height:1.1;display:flex;align-items:center;justify-content:center;gap:7px;text-align:left}
+.set svg{font-size:27px}.set button:hover{background:var(--soft)}.set button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);z-index:30;background:#111;color:#fff;border:2px solid #fff;border-radius:24px;padding:10px 20px;font-weight:600;max-width:90vw;opacity:0;transition:opacity .25s;pointer-events:none}#toast.on{opacity:1}
+.end{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;padding-block:32px!important}.end .big{font-size:clamp(24px,2.6vw,34px);margin:8px 0 0}
+textarea#out{width:100%;margin-top:10px;background:var(--soft);border:0;padding:12px;font-size:14px}
+footer{padding-block:0 30px!important}
+@media(max-width:1340px) and (min-width:981px){.cols{grid-template-columns:minmax(0,232px) minmax(0,1fr) minmax(0,232px)}.edit .btn{padding:8px 11px}.verdict p{font-size:14.5px}}
+@media(max-width:980px){.cols{grid-template-columns:1fr 1fr;gap:16px 12px}#mid{grid-column:1/-1;grid-row:2}#wires{display:none}.verdict{min-height:0}#dock .wrap,.end{grid-template-columns:minmax(0,1fr);gap:10px}}
+@media(max-width:600px){#dock{position:static}#toast{bottom:20px}.stk{width:22%}.stk .disc{width:50px;height:50px;font-size:29px}.set button{flex-direction:column;text-align:center;gap:3px;font-size:13px}.verdict{padding:10px}.verdict .big{font-size:19px}.law{font-size:14px;gap:6px;padding:6px}.law span{display:none}.adder form{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="inks"></div>
-<main>
-<h1>AI rights workbench</h1>
-<p>Add something you made or found, highlight the parts that belong to someone or came from an AI, and see which UK and EU rules apply to each.</p>
-<div class="bar">
-<label class="file main"><input type="file" id="file" accept="image/*,audio/*,video/*,.txt">Upload a file</label>
-<form id="linkform"><input type="url" id="link" aria-label="Link" placeholder="or paste a link, such as YouTube"><button>Add link</button></form>
-<button id="textbtn" aria-expanded="false">Paste text</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-work" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 4h20v16H2zm2 2v9l5-5 4 4 3-3 4 4V6z"/><circle cx="16" cy="8.6" r="1.6"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M8 4l12-2v14.5a3.5 3 0 1 1-2.5-2.9V7L10.500 8.200V19a3.500 3 0 1 1-2.500-2.900z"/></symbol>
+<symbol id="i-character" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M3 2l5 3.500a11 11 0 0 1 8 0L21 2v11a9 8.500 0 0 1-18 0zM8.500 10a1.600 2 0 1 0 0 4 1.600 2 0 0 0 0-4zm7 0a1.600 2 0 1 0 0 4 1.600 2 0 0 0 0-4zM10.500 16h3L12 18z"/></symbol>
+<symbol id="i-logo" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zM8 6h5a3.500 3.500 0 0 1 1.300 6.700L17 18h-2.900l-2.300-4.800h-1.200V18H8zm2.600 2.300V11H13a1.300 1.300 0 0 0 0-2.700z"/></symbol>
+<symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="7.500" r="5"/><path d="M2.500 22a9.500 8.500 0 0 1 19 0z"/></symbol>
+<symbol id="i-style" viewBox="0 0 24 24"><path d="M20 1.500l2.500 2.500L13 15.500 9 11.500zM8 12.800l3.500 3.500c.5 4-4 6.200-9.500 5.200 2.200-1 2-2.700 2.400-5.200.3-2 1.800-3.300 3.600-3.500z"/></symbol>
+<symbol id="i-ai" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11 1h2v4h7v14H4V5h7zM8.500 9a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM8 15v2h8v-2zM1 9h2v6H1zm20 0h2v6h-2zM8 20h8v3H8z"/></symbol>
+<symbol id="i-class" viewBox="0 0 24 24"><path d="M12 3L0 9l12 6 10-5v7h2V9zM5 13v5c4 4 10 4 14 0v-5l-7 3.500z"/></symbol>
+<symbol id="i-social" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 1h12a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm.500 3v14h11V4zM12 15.500l-3.700-3.700a2.300 2.300 0 0 1 3.700-2.600 2.300 2.300 0 0 1 3.700 2.600zM11 19.500h2v2h-2z"/></symbol>
+<symbol id="i-sold" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1h10v10L11 23 1 13zm6 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M1 3h18v15h2V7h2v12a2.500 2.500 0 0 1-2.500 2.500h-17A2.500 2.500 0 0 1 1 19zm3 3v3h12V6zm0 5v5h5v-5zm7 0v2h5v-2zm0 3.500v2h5v-2z"/></symbol>
+<symbol id="i-plain" viewBox="0 0 24 24"><path d="M2 7h6a3 3 0 1 1 6 0h5v5a3 3 0 1 1 0 6v4H2v-5a3 3 0 1 0 0-5z"/></symbol>
+<symbol id="i-parody" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M2 3q10 4 20 0v8c0 7-5 11-10 12C7 22 2 18 2 11zm3 6q2.500-2.500 5 0-2.500 2-5 0zm9 0q2.500-2.500 5 0-2.500 2-5 0zM6 14q6 7 12 0-6 2.500-12 0z"/></symbol>
+<symbol id="i-review" viewBox="0 0 24 24"><path d="M2 5h8v8c0 4-2 6-6 7l-1-2.500c2-.6 3-1.500 3-3.500H2zm12 0h8v8c0 4-2 6-6 7l-1-2.500c2-.6 3-1.500 3-3.500h-4z"/></symbol>
+<symbol id="i-teach" viewBox="0 0 24 24"><path d="M1 4q6-2 10 1v16q-4-3-10-1zm22 0q-6-2-10 1v16q4-3 10-1z"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22zm4 6.600l-2 1.700a3 3 0 1 0 0 5.400l2 1.700a5.600 5.600 0 1 1 0-8.800z"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7.500 6a6 6 0 0 1 5.700 4H23v4h-2v4h-4v-4h-3.800A6 6 0 1 1 7.500 6zm-.5 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/></symbol>
+</defs></svg>
+
+<header class="wrap">
+<div><h1>AI rights workbench</h1><p>Put a sticker on anything borrowed or made with AI, guess the risk and see which laws light up.</p></div>
+<div class="choose" id="choose">
+<label class="btn"><input type="file" id="file" accept="image/*,audio/*,video/*,.txt">Upload</label>
+<button class="btn" id="linkbtn" aria-expanded="false">Add a link</button>
+<button class="btn" id="textbtn" aria-expanded="false">Paste text</button>
 </div>
-<div class="bar" style="margin-top:0"><span>Examples:</span><button id="ex1">Film poster</button><button id="ex2">News article</button></div>
-<form id="textform" hidden><textarea id="textin" rows="6" aria-label="Text to check"></textarea><button>Use this text</button></form>
-<div class="facts" id="facts"></div>
-<div class="bench">
-<div>
-<div class="bar" style="margin-top:0"><button class="main" id="add"></button><label id="timebox" hidden><input type="text" id="time" aria-label="Time, in minutes and seconds" placeholder="Time, e.g. 1:24" style="width:150px"></label><button id="whole">Highlight the whole thing</button></div>
-<p id="say" class="mute" aria-live="polite"></p>
-<div id="stage"><div id="content"></div><div id="pad"></div></div>
-<p id="info" class="mute" style="margin-top:8px"></p>
-</div>
-<div><h2>What the highlights raise</h2><div id="marks"></div><div id="detail"></div></div>
-</div>
-<section><h2>Laws in play</h2><p class="mute">Select a law to pick out the highlights it affects.</p><div id="laws"></div></section>
-<section><h2>Keep your findings</h2><p>Nothing is saved, so copy the findings into your own document before leaving.</p><button id="copy" class="main">Copy findings</button>
-<p id="copied" role="status" class="mute" style="margin-top:8px"></p><textarea id="out" rows="8" readonly hidden aria-label="Findings"></textarea></section>
-</main>
-<footer class="mute">Files and text stay in this browser tab. A YouTube or Vimeo link loads that company's player, so the company can see that someone is watching. The tool doesn't recognise works or faces by itself: it applies fixed rules to what you highlight. Simplified for teaching, not legal advice. Law as reported on 26 December 2026.</footer>
+</header>
+<div class="adder" id="adder" hidden><div class="wrap">
+<form id="linkform" novalidate><input type="url" id="link" aria-label="Link" placeholder="A YouTube, Vimeo or other web address"><button class="btn on">Add link</button></form>
+<form id="textform"><textarea id="textin" rows="4" aria-label="Text to check" placeholder="An article, script, lyric or prompt"></textarea><button class="btn on">Use text</button></form>
+</div></div>
+
+<div id="bench"><div class="wrap cols">
+<div id="tray" role="group" aria-label="Stickers"></div>
+<div class="side" id="UK"></div>
+<div id="mid"><div id="stage"><div id="content"></div><div id="pad"></div></div><div id="edit" class="edit" aria-live="polite"></div><p id="info"></p></div>
+<div class="side" id="EU"></div>
+</div><svg id="wires" aria-hidden="true"></svg></div>
+
+<div id="dock"><div class="wrap"><div><strong>What if it appears…</strong><div class="set" id="use"></div></div><div><strong>…and the material is used</strong><div class="set" id="purpose"></div></div></div></div>
+<div id="toast" role="status"></div>
+
+<div class="wrap end"><div><strong>Talk about it</strong><p class="big" id="ask"></p></div>
+<div><strong>Keep your findings</strong><p style="margin:6px 0 12px">Nothing is saved here, so copy them into your own document.</p><button id="copy" class="btn">Copy findings</button><textarea id="out" rows="7" readonly hidden aria-label="Findings"></textarea></div></div>
+<footer class="wrap mute">Files and text stay in this browser tab. A YouTube or Vimeo link loads that company's player, so the company can see that someone is watching. The tool doesn't recognise works or faces by itself: it applies fixed rules to the stickers you place. Simplified for teaching, not legal advice. Law as reported on 26 December 2026.</footer>
 <script>
 /* ---------- LEGAL CONTENT: edit this part when the law changes ---------- */
 const LEVELS = ['Probably fine', 'It depends', 'Likely problem'];
@@ -120,21 +170,14 @@ const LAWS = {
   eu53: ['EU', 'AI Act, Article 53', 'Makes AI model companies publish a summary of their training content.', 'https://artificialintelligenceact.eu/article/53/']
 };
 const TYPES = [['work', "Someone else's picture, footage or writing"], ['music', 'Music or a sound recording'], ['character', 'A known character'], ['logo', 'A logo or brand'], ['person', "A real person's face or voice"], ['style', "An artist's style"], ['ai', 'Made by AI']];
-const SHORT = { work: 'Borrowed work', music: 'Music', character: 'Character', logo: 'Logo', person: 'Person', style: 'Style', ai: 'AI-made' };
 const PERM = [['no', 'No permission'], ['unsure', 'Not sure about permission'], ['yes', 'Permission given']];
 const REAL = [['no', 'Looks or sounds made'], ['yes', 'Could pass as real']];
-const FACTS = [
-  ['use', 'Where does it appear?', [['class', 'In class only'], ['social', 'On personal social media'], ['sold', 'Sold, advertised or monetised'], ['news', 'Published as news']]],
-  ['purpose', 'Why is the material used?', [['plain', 'As part of the work'], ['parody', 'Parody or pastiche'], ['review', 'Criticism, review or quotation'], ['teach', 'To illustrate teaching']]],
-  ['author', 'Who made the creative choices?', [['me', 'Mostly a person'], ['ai', 'Mostly the AI']]],
-  ['told', 'Is AI use disclosed?', [['no', 'No, or not clearly'], ['yes', 'Yes, visibly'], ['none', 'No AI was used']]]
-];
 const ASK = {
   work: 'How much of someone else’s work can you use before it stops being yours?', music: 'Two seconds of a drum loop led to more than twenty years of court cases. Was that proportionate?',
   character: 'Should fans be free to make new stories with characters they love?', logo: 'When is a logo part of culture, and when is it property?',
   person: 'Should your face and voice belong to you, like property?', style: 'Should an artist be able to own a style now that AI can copy it in seconds?', ai: 'Does an AI label help the audience, or mostly protect the publisher?'
 };
-/* x holds the four facts plus made ('text' or other); m is the highlight. Returns [level, headline, reason, laws]. */
+/* x holds the four facts plus made ('text' or other); m is the sticker. Returns [level, headline, reason, laws]. */
 function judge(place, m, x) {
   const uk = place === 'UK', trade = ['sold', 'news'].includes(x.use), teaching = x.use === 'class';
   const music = m.type === 'music', cp = uk ? (music ? ['ukcopy', 'ukrec'] : ['ukcopy']) : ['eucopy'];
@@ -154,12 +197,12 @@ function judge(place, m, x) {
     if (!trade || x.purpose !== 'plain' || x.use === 'news') return [1, 'Showing a brand is not always a breach', 'The risk grows if people might think the brand is involved, or if the use harms its reputation.', l];
     return [2, 'Likely trade mark problem', 'Commercial use of someone’s mark can infringe, especially where it suggests a connection.', l];
   }
-  if (m.type === 'style') return [1, 'Style is free, but specific works are not', 'Copyright protects expression and leaves style open. Highlight it as a borrowed work too if parts of a real piece have come through.', cp.concat(uk ? ['ukpass'] : [])];
+  if (m.type === 'style') return [1, 'Style is free, but specific works are not', 'Copyright protects expression and leaves style open. Add a borrowed work sticker too if parts of a real piece have come through.', cp.concat(uk ? ['ukpass'] : [])];
   if (m.type === 'person') {
     const l = uk ? ['ukgdpr', 'ukpass'] : ['eugdpr', 'euimg'];
     if (uk && m.perm !== 'yes' && ['image', 'video', 'link'].includes(x.made)) l.push('ukint');
     if (m.perm === 'yes') return [1, 'Agreement should be specific', 'Have it in writing, covering this use, any AI alteration and how long it lasts.', l];
-    const deep = ' If the likeness was made by AI, highlight it as AI-made as well.';
+    const deep = ' If the likeness was made by AI, add the AI sticker as well.';
     if (teaching || x.use === 'news' || x.purpose !== 'plain') return [1, 'Balanced against free expression', 'Journalism, comment and study have more freedom, and the person’s privacy still counts.' + deep, l];
     return [m.perm === 'unsure' ? 1 : 2, 'The person could object', (uk ? 'There is no single image right in the UK, so people rely on privacy, data protection and false endorsement.' : 'Many EU countries protect image and voice directly, on top of GDPR.') + deep, l];
   }
@@ -172,7 +215,10 @@ function judge(place, m, x) {
   return [1, duty ? 'Disclosed, but ownership is unsure' : 'Label probably not required', (duty ? '' : 'The duty covers professional use of realistic fakes, and AI text on public matters. ') + own, ['eu50', 'eucopy', ...train]];
 }
 
-const POSTER = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#16325c"/><stop offset="1" stop-color="#f08a4b"/></linearGradient></defs><rect width="900" height="1100" fill="url(#s)"/><circle cx="650" cy="380" r="120" fill="#ffd27a"/><g fill="#27436e"><path d="M0 660V420h90v-70h80v110h60V300h100v170h70V380h110v90h60V330h90v150h80V410h100v80h60v170z"/></g><g fill="#ffd98a"><path d="M30 460h16v24H30zM60 500h16v24H60zM110 390h16v24h-16zM255 340h16v24h-16zM290 400h16v24h-16zM430 420h16v24h-16zM590 370h16v24h-16zM620 440h16v24h-16zM770 450h16v24h-16z"/></g><rect y="650" width="900" height="450" fill="#10203c"/><text x="450" y="130" font-family="Arial,sans-serif" font-weight="800" font-size="92" text-anchor="middle" fill="#fff">MIDNIGHT TAILS</text><text x="450" y="185" font-family="Arial,sans-serif" font-size="34" text-anchor="middle" fill="#ffd98a">A student film</text><g transform="translate(90 560)"><path d="M250 330q90-40 60-150" fill="none" stroke="#e9e4da" stroke-width="28" stroke-linecap="round"/><ellipse cx="160" cy="330" rx="110" ry="120" fill="#e9e4da"/><path d="M60 130 50 20l75 55zM260 130 270 20l-75 55z" fill="#e9e4da"/><circle cx="160" cy="140" r="112" fill="#e9e4da"/><ellipse cx="118" cy="130" rx="26" ry="36" fill="#fff"/><ellipse cx="202" cy="130" rx="26" ry="36" fill="#fff"/><circle cx="126" cy="138" r="13"/><circle cx="194" cy="138" r="13"/><path d="M146 176h28l-14 16z" fill="#c4005c"/><path d="M110 200q50 46 100 0" fill="none" stroke="#111" stroke-width="7"/><path d="M85 252h150l-20 34H105z" fill="#c4005c"/></g><g transform="translate(520 540)"><path d="M20 420q10-150 140-150t140 150z" fill="#7a2f3f"/><rect x="128" y="210" width="64" height="80" fill="#a86a4b"/><ellipse cx="160" cy="150" rx="82" ry="104" fill="#c58560"/><path d="M72 150Q60 20 160 26t88 124q-20-70-70-76-60 10-106 76z" fill="#2a1a16"/><path d="M116 146h28M176 146h28" stroke="#2a1a16" stroke-width="10" stroke-linecap="round"/><path d="M130 206q30 20 60 0" fill="none" stroke="#7a2f3f" stroke-width="8" stroke-linecap="round"/></g><g transform="translate(620 1010)"><rect width="230" height="64" rx="32" fill="#fff"/><text x="115" y="47" font-family="Arial,sans-serif" font-weight="800" font-style="italic" font-size="44" text-anchor="middle" fill="#c4005c">fizzola</text></g></svg>`;
+
+const POSTER = `<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#16325c"/><stop offset="1" stop-color="#f08a4b"/></linearGradient></defs><rect width="1100" height="760" fill="url(#s)"/><circle cx="560" cy="360" r="105" fill="#ffd27a"/><path fill="#27436e" d="M0 600V420h90v-60h90v100h140V330h90v120h50V290h96v140h70V350h90v80h70V300h100v140h80v-70h134v230z"/><path fill="#ffd98a" d="M345 360h16v24h-16zM370 420h16v24h-16zM485 320h16v24h-16zM515 380h16v24h-16zM640 380h16v24h-16zM670 430h16v24h-16z"/><rect y="560" width="1100" height="200" fill="#10203c"/><text x="550" y="130" font-family="Arial,sans-serif" font-weight="800" font-size="104" text-anchor="middle" fill="#fff">MIDNIGHT TAILS</text><text x="550" y="190" font-family="Arial,sans-serif" font-size="36" text-anchor="middle" fill="#ffd98a">A student film</text><g transform="translate(40 296)"><path d="M250 330q90-40 60-150" fill="none" stroke="#e9e4da" stroke-width="28" stroke-linecap="round"/><ellipse cx="160" cy="330" rx="110" ry="120" fill="#e9e4da"/><path d="M60 130 50 20l75 55zM260 130 270 20l-75 55z" fill="#e9e4da"/><circle cx="160" cy="140" r="112" fill="#e9e4da"/><ellipse cx="118" cy="130" rx="26" ry="36" fill="#fff"/><ellipse cx="202" cy="130" rx="26" ry="36" fill="#fff"/><circle cx="126" cy="138" r="13"/><circle cx="194" cy="138" r="13"/><path d="M146 176h28l-14 16z" fill="#c4005c"/><path d="M110 200q50 46 100 0" fill="none" stroke="#111" stroke-width="7"/><path d="M85 252h150l-20 34H105z" fill="#c4005c"/></g><g transform="translate(770 326)"><path d="M20 420q10-150 140-150t140 150z" fill="#7a2f3f"/><rect x="128" y="210" width="64" height="80" fill="#a86a4b"/><ellipse cx="160" cy="150" rx="82" ry="104" fill="#c58560"/><path d="M72 150Q60 20 160 26t88 124q-20-70-70-76-60 10-106 76z" fill="#2a1a16"/><path d="M116 146h28M176 146h28" stroke="#2a1a16" stroke-width="10" stroke-linecap="round"/><path d="M130 206q30 20 60 0" fill="none" stroke="#7a2f3f" stroke-width="8" stroke-linecap="round"/></g><g transform="translate(436 650)"><rect width="230" height="64" rx="32" fill="#fff"/><text x="115" y="47" font-family="Arial,sans-serif" font-weight="800" font-style="italic" font-size="44" text-anchor="middle" fill="#c4005c">fizzola</text></g></svg>`;
+const DANCE = `<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760"><rect width="1100" height="760" fill="#f7b7a3"/><path d="M0 580h1100v180H0z" fill="#8c4a5e"/><ellipse cx="560" cy="700" rx="230" ry="30" fill="#6f3549"/><rect x="70" y="72" width="320" height="300" fill="#5b2c3d"/><rect x="88" y="90" width="284" height="264" fill="#1d3f8f"/><g fill="none" stroke-width="14" stroke-linecap="round"><path d="M88 250q70-70 140 0t144 0" stroke="#f5d547"/><path d="M88 290q70-70 140 0t144 0" stroke="#58b6d8"/><path d="M150 160a36 36 0 1 1 36 36 18 18 0 1 1 10-34" stroke="#f5d547"/><path d="M290 150a24 24 0 1 1 24 24" stroke="#fff"/></g><path d="M130 354q10-90 26-150 22 70 22 150z" fill="#14351f"/><g stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M520 520l-60 110 30 70M600 520l80 80-10 100" stroke="#2b2d5b" stroke-width="46"/><path d="M494 330l-110-50-20-110M626 330l96 40 60-90" stroke="#c98a63" stroke-width="32"/></g><path d="M478 700h-46q0-22 40-26zM690 712h56q0-24-50-30z" fill="#fff"/><path d="M480 312q80-34 160 0l-20 214H500z" fill="#fff"/><g transform="translate(512 372)"><circle cx="48" cy="48" r="46" fill="#c4005c"/><path d="M20 62q28-50 60-34-34 4-40 44z" fill="#fff"/></g><rect x="540" y="258" width="42" height="56" fill="#b3764f"/><ellipse cx="560" cy="204" rx="58" ry="70" fill="#c98a63"/><path d="M500 206q-16-104 62-104t58 104q-22-52-60-50-40-2-60 50z" fill="#1f1512"/><circle cx="494" cy="120" r="28" fill="#1f1512"/><circle cx="626" cy="120" r="28" fill="#1f1512"/><path d="M532 204h18M572 204h18" stroke="#1f1512" stroke-width="8" stroke-linecap="round"/><path d="M536 236q26 24 50 0z" fill="#fff"/><g transform="translate(800 440)"><rect width="230" height="250" rx="16" fill="#26262e"/><circle cx="115" cy="165" r="66" fill="#4b4b58"/><circle cx="115" cy="165" r="30" fill="#17171c"/><circle cx="115" cy="52" r="30" fill="#4b4b58"/></g><g fill="#2b2d5b"><g transform="translate(790 370)"><path d="M0 0l56-12v88a18 15 0 1 1-10-13V18L10 26v62a18 15 0 1 1-10-13z"/></g><g transform="translate(980 340) scale(.8)"><path d="M0 0l56-12v88a18 15 0 1 1-10-13V18L10 26v62a18 15 0 1 1-10-13z"/></g></g></svg>`;
+const PAPER = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 208 152"><rect width="208" height="152" fill="#f1ede2"/><text x="14" y="32" font-family="Georgia,serif" font-weight="700" font-size="24">Daily News</text><path d="M14 42h180M14 54h84v44H14z" stroke="#111" stroke-width="3" fill="#9a9a94"/><path d="M110 58h84M110 70h84M110 82h70M110 94h84" stroke="#555" stroke-width="5"/></svg>`;
 const ARTICLE = `Council votes to close riverside cinema
 
 The council voted last night to close the riverside cinema after a debate lasting almost four hours.
@@ -187,156 +233,233 @@ Actor Dana Marlowe, who grew up nearby, appears in our picture outside the build
 {
   const $ = id => document.getElementById(id);
   const el = (t, text, cls) => { const e = document.createElement(t); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
-  const pick = (id, opts, val, name) => { const s = el('select'); s.id = id; if (name) s.setAttribute('aria-label', name); opts.forEach(([v, t]) => s.add(new Option(t, v))); if (val) s.value = val; return s; };
-  let mat = null, marks = [], sel = -1, law = null, url = null, turn = 0;
+  const icon = n => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), u = document.createElementNS(s.namespaceURI, 'use'); s.setAttribute('class', 'i'); s.setAttribute('aria-hidden', 'true'); u.setAttribute('href', '#i-' + n); s.append(u); return s; };
+  const disc = (type, cls = '') => { const d = el('span', null, 'disc ' + cls); d.append(icon(type)); return d; };
+  const btn = (text, on, cls = 'btn') => { const b = el('button', text, cls); b.type = 'button'; b.onclick = on; return b; };
+  const GROUPS = [['copy', 'Copyright', ['ukcopy', 'ukrec', 'uk9', 'eucopy']], ['key', 'Exceptions', ['uk30', 'uk30A', 'uk31', 'uk32', 'eupel', 'eudsm']], ['logo', 'Trade marks', ['uktm', 'eutm']], ['person', 'Privacy and image', ['ukgdpr', 'ukpass', 'ukint', 'eugdpr', 'euimg']], ['ai', 'AI rules', ['ukmis', 'ukgetty', 'eu50', 'eu53']]];
+  const NAME = { work: 'Borrowed work', music: 'Music', character: 'Character', logo: 'Logo', person: 'Real person', style: 'Artist’s style', ai: 'Made by AI' };
+  const DOCK = { use: [['class', 'In class'], ['social', 'On social media'], ['sold', 'For sale or ads'], ['news', 'As news']], purpose: [['plain', 'As part of it'], ['parody', 'As parody'], ['review', 'To review it'], ['teach', 'To teach']] };
+  const S = { use: 'sold', purpose: 'plain', author: 'ai', told: 'no' };
+  let mat = null, marks = [], sel = -1, armed = null, openLaw = null, url = null, turn = 0, score = [0, 0], live = null, fresh = true;
 
-  for (const [id, text, opts] of FACTS) { const l = el('label'); l.append(el('b', text), pick(id, opts)); $('facts').append(l); $(id).onchange = draw; }
-  const facts = () => ({ ...Object.fromEntries(FACTS.map(([id]) => [id, $(id).value])), made: mat.kind });
-  const both = m => { const x = facts(); return { UK: judge('UK', m, x), EU: judge('EU', m, x) }; };
+  const facts = () => ({ ...S, made: mat.kind });
+  const both = m => ({ UK: judge('UK', m, facts()), EU: judge('EU', m, facts()) });
   const top = m => { const b = both(m); return Math.max(b.UK[0], b.EU[0]); };
-  const lawsOf = m => { const b = both(m); return [...new Set([...b.UK[3], ...b.EU[3]])]; };
+  const skin = m => m.open ? 'q' + top(m) : 'qx';
   const clock = t => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
   const player = () => $('content').querySelector('video,audio');
-  const say = t => $('say').textContent = t;
+  const boxed = () => ['image', 'video'].includes(mat.kind);
+  const timed = () => ['audio', 'link'].includes(mat.kind);
+  let tt; const toast = t => { $('toast').textContent = t; $('toast').classList.add('on'); clearTimeout(tt); tt = setTimeout(() => $('toast').classList.remove('on'), 3200); };
 
-  function material(m, list = []) {
-    if (!list.length) set({ use: 'social', purpose: 'plain', author: 'me', told: 'no' });
-    turn++; if (url && m.src !== url) { URL.revokeObjectURL(url); url = null; }
-    mat = m; marks = list; sel = list.length ? 0 : -1; law = null; arm(false); $('info').textContent = m.info || '';
-    const c = $('content'), stage = $('stage'); c.replaceChildren(); stage.insertBefore(c, $('pad'));
-    stage.querySelectorAll(':scope>img,:scope>video,:scope>audio,:scope>iframe').forEach(n => n.remove());
-    stage.className = m.kind === 'image' || m.kind === 'video' ? '' : 'wide';
-    let n;
-    if (m.kind === 'image') { n = el('img'); n.alt = m.name; n.src = m.src; n.draggable = false; n.style.cssText = 'display:block;max-width:100%;max-height:68vh'; }
-    else if (m.kind === 'video' || m.kind === 'audio') { n = el(m.kind); n.controls = true; n.src = m.src; n.style.cssText = m.kind === 'video' ? 'display:block;max-width:100%;max-height:68vh' : 'display:block;width:100%;padding:24px 12px'; n.ontimeupdate = boxes; }
-    else if (m.kind === 'text') { n = el('div'); n.id = 'text'; }
+  /* ---------- material ---------- */
+  function material(m, list = [], state) {
+    turn++; $('toast').classList.remove('on'); if (url && m.src !== url) { URL.revokeObjectURL(url); url = null; }
+    Object.assign(S, state || { use: 'social', purpose: 'plain', author: 'me', told: 'no' });
+    mat = m; marks = list; sel = list.length ? 0 : -1; openLaw = null; live = null; score = [0, 0]; fresh = true; arm(null);
+    $('info').textContent = m.info || ''; $('adder').hidden = true; ['linkbtn', 'textbtn'].forEach(b => $(b).setAttribute('aria-expanded', false));
+    document.querySelectorAll('.thumb').forEach(t => t.setAttribute('aria-pressed', t.dataset.n === m.name));
+    $('stage').className = boxed() ? '' : 'wide';
+    const c = $('content'); let n;
+    if (m.kind === 'image') { n = el('img'); n.alt = m.name; n.draggable = false; n.onload = wires; n.src = m.src; }
+    else if (m.kind === 'video' || m.kind === 'audio') { n = el(m.kind); n.controls = true; n.src = m.src; n.onloadedmetadata = wires; let last; n.ontimeupdate = () => { const k = marks.map(near).join(); if (k !== last && !dragging) { last = k; pins(); wires(); } }; }
+    else if (m.kind === 'text') { n = el('div'); n.id = 'text'; n.onscroll = wires; }
     else {
       n = el('div');
-      if (m.embed) { const f = el('iframe'); f.title = 'Video player'; f.allow = 'encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;border:0'; f.src = m.embed; n.append(f); }
-      const p = el('p', m.embed ? 'If it does not play here, ' : 'This site can’t be shown inside the page, so ', 'card'), a = el('a', m.embed ? 'open the video in a new tab' : 'open ' + m.name); a.href = m.href; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      p.append(a, m.embed ? '.' : ' and add highlights while you look at it.'); n.append(p);
+      if (m.embed) { const f = el('iframe'); f.title = 'Video player'; f.allow = 'encrypted-media; fullscreen; picture-in-picture'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = m.embed; f.onload = () => listen(f); n.append(f); }
+      const p = el('p', m.embed ? 'If it does not play here, ' : 'This site can’t be shown inside the page. '), a = el('a', m.embed ? 'open it in a new tab' : 'Open ' + m.name); a.href = m.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; p.style.padding = m.embed ? '8px 14px 0' : '26px 18px'; p.append(a, m.embed ? '.' : ' and add stickers while you look at it.'); n.append(p);
     }
-    c.append(n);
-    $('add').textContent = { image: 'Highlight a part', video: 'Highlight a part of this frame', text: 'Highlight selected text' }[m.kind] || 'Highlight this moment';
-    $('timebox').hidden = m.kind !== 'link';
-    say(list.length ? 'Select a highlight to read about it, or add your own.' : 'Now highlight anything that belongs to someone, or was made by AI.');
+    c.replaceChildren(n); if (timed()) { const s = el('div'); s.id = 'strip'; c.append(s); }
     draw();
   }
+  /* The embedded players report their time by message, so a sticker lands on the current moment. */
+  const say = o => { const f = $('content').querySelector('iframe'); f?.contentWindow.postMessage(JSON.stringify(o), new URL(f.src).origin); };
+  function listen() { if (mat.site === 'yt') say({ event: 'listening', id: 1, channel: 'widget' }); else say({ method: 'addEventListener', value: 'timeupdate' }); }
+  addEventListener('message', e => {
+    const f = $('content').querySelector('iframe'); if (!f || e.source !== f.contentWindow || e.origin !== new URL(f.src).origin) return;
+    let d = e.data; try { if (typeof d === 'string') d = JSON.parse(d); } catch { return; }
+    if (d?.event === 'ready' && mat.site === 'vi') listen();
+    const t = d?.info?.currentTime ?? d?.data?.seconds; if (typeof t === 'number' && isFinite(t)) live = t;
+  });
+  const near = m => mat.kind !== 'video' || m.t == null || Math.abs(player().currentTime - m.t) <= 1;
 
-  function draw() {
-    if (!mat) return;
-    boxes(); if (mat.kind === 'text') passages();
-    $('marks').replaceChildren(...marks.map((m, i) => { const b = el('button', `${i + 1} ${SHORT[m.type]}${m.t != null ? ' ' + clock(m.t) : ''}`, 'l' + top(m)); b.setAttribute('aria-pressed', i === sel); b.onclick = () => choose(i, true); return b; }));
-    detail();
-    const count = {}; marks.forEach((m, i) => lawsOf(m).forEach(k => (count[k] ??= []).push(i + 1)));
-    if (law && !count[law]) law = null;
-    $('laws').replaceChildren(...Object.keys(LAWS).filter(k => count[k]).map(k => { const b = el('button'); b.append(el('b', `${LAWS[k][0]}: ${LAWS[k][1]}`), el('small', `Highlight ${count[k].join(', ')}`)); b.setAttribute('aria-pressed', k === law); b.onclick = () => { law = law === k ? null : k; draw(); [...$('laws').children].find(n => n.getAttribute('aria-pressed') === 'true')?.focus({ preventScroll: true }); }; return b; }));
-    if (!marks.length) $('laws').append(el('p', 'The laws will appear here once something is highlighted.'));
-    $('out').hidden = true; $('copied').textContent = '';
+  /* ---------- placing stickers ---------- */
+  function arm(type) { armed = type; document.querySelectorAll('.stk').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === type)); $('stage').classList.toggle('arm', !!type && boxed()); $('stage').classList.toggle('hot', !!type); }
+  function place(type, x, y) {
+    const m = { type, perm: 'no', open: false, isNew: true };
+    if (boxed()) { player()?.pause(); const r = $('pad').getBoundingClientRect(), w = 26, h = Math.min(60, 26 * r.width / r.height); const cx = x == null ? 50 : (x - r.left) / r.width * 100, cy = y == null ? 50 : (y - r.top) / r.height * 100; m.box = [clamp(cx - w / 2, 0, 100 - w), clamp(cy - h / 2, 0, 100 - h), w, h]; if (player()) m.t = player().currentTime; }
+    else if (mat.kind === 'text') { const r = passage(x, y); if (!r) return; m.range = r; }
+    else { const t = player() ? player().currentTime : live; if (t != null) m.t = t; }
+    marks.push(m); sel = marks.length - 1; openLaw = null; arm(null); draw();
   }
-  const dim = m => law && !lawsOf(m).includes(law) ? ' dim' : '';
-  function boxes() {
-    const v = player(), pad = $('pad');
-    pad.replaceChildren(...marks.flatMap((m, i) => {
-      if (!m.box || (mat.kind === 'video' && m.t != null && Math.abs(v.currentTime - m.t) > 1)) return [];
-      const b = el('button', null, `box l${top(m)}${i === sel ? ' sel' : ''}${dim(m)}`); b.append(el('i', i + 1)); b.setAttribute('aria-label', `Highlight ${i + 1}, ${SHORT[m.type]}`);
-      ['left', 'top', 'width', 'height'].forEach((k, j) => b.style[k] = m.box[j] + '%'); b.onclick = () => choose(i); return [b];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  function passage(x, y) {
+    const n = $('text'), s = getSelection(); let a, b;
+    const at = (node, off) => { const r = document.createRange(); r.selectNodeContents(n); r.setEnd(node, off); return r.toString().length; };
+    if (x == null || (!s.isCollapsed && n.contains(s.anchorNode) && n.contains(s.focusNode))) {
+      if (!s.rangeCount || s.isCollapsed || !n.contains(s.anchorNode)) { toast('Now tap a sentence in the text.'); return null; }
+      const r = s.getRangeAt(0); a = at(r.startContainer, r.startOffset); b = at(r.endContainer, r.endOffset); s.removeAllRanges();
+    } else {
+      const p = document.caretPositionFromPoint?.(x, y), r = !p && document.caretRangeFromPoint?.(x, y), node = p ? p.offsetNode : r?.startContainer; if (!node || !n.contains(node)) return null;
+      const i = at(node, p ? p.offset : r.startOffset), t = mat.text;
+      a = i; while (a > 0 && t[a - 1] !== '\n' && !(/\s/.test(t[a - 1]) && /[.!?]["”’)]?$/.test(t.slice(Math.max(0, a - 3), a - 1)))) a--;
+      b = i; while (b < t.length && t[b] !== '\n' && !(/\s/.test(t[b]) && b > a && /[.!?]["”’)]?$/.test(t.slice(Math.max(a, b - 2), b)))) b++;
+      if (!t.slice(a, b).trim()) { toast('Try dropping it on a sentence.'); return null; }
+    }
+    if (marks.some(m => m.range && a < m.range[1] && b > m.range[0])) { toast('There is already a sticker on that passage.'); return null; }
+    return [a, b];
+  }
+  let dragging = null;
+  for (const [type] of TYPES) {
+    const b = el('button', null, 'stk'); b.type = 'button'; b.dataset.t = type; b.append(disc(type), NAME[type]); let start = null, moved = false, ghost = null;
+    const end = () => { ghost?.remove(); ghost = null; start = null; $('stage').classList.remove('hot'); };
+    b.onpointerdown = e => { if (e.button) return; start = [e.clientX, e.clientY]; moved = false; b.setPointerCapture(e.pointerId); };
+    b.onpointermove = e => { if (!start) return; if (!moved && Math.hypot(e.clientX - start[0], e.clientY - start[1]) > 7) { moved = true; arm(null); ghost = disc(type); ghost.id = 'ghost'; document.body.append(ghost); $('stage').classList.add('hot'); } if (ghost) { ghost.style.left = e.clientX + 'px'; ghost.style.top = e.clientY + 'px'; } };
+    b.onpointerup = e => { const was = moved, r = $('stage').getBoundingClientRect(); end(); if (was && e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) place(type, e.clientX, e.clientY); };
+    b.onpointercancel = end;
+    b.onclick = e => { if (moved) { moved = false; return; } if (timed() || (boxed() && e.detail === 0) || (mat.kind === 'text' && !getSelection().isCollapsed && $('text').contains(getSelection().anchorNode))) return place(type); if (armed === type) return arm(null); arm(type); toast(mat.kind === 'text' ? 'Now tap a sentence.' : 'Now tap the part it belongs to.'); };
+    b.onmousedown = e => e.preventDefault(); // keeps selected text selected
+    $('tray').append(b);
+  }
+  $('stage').addEventListener('click', e => { if (!armed || !(boxed() || mat.kind === 'text')) return; e.stopPropagation(); e.preventDefault(); place(armed, e.clientX, e.clientY); }, true);
+
+  /* ---------- drawing ---------- */
+  function draw() {
+    pins(); sides(); editor(); wires();
+    for (const k in DOCK) [...$(k).children].forEach(b => b.setAttribute('aria-pressed', b.dataset.v === S[k]));
+    const m = marks[sel]; $('ask').textContent = m ? ASK[m.type] : 'Who should decide what an AI is allowed to learn from?';
+    $('out').hidden = true; marks.forEach(x => x.isNew = false); fresh = false;
+  }
+  function pins() {
+    const look = (m, i) => { const d = disc(m.type, skin(m) + (m.isNew || m.flip ? ' pop' : !m.open && i !== sel ? ' wig' : '')); m.flip = false; return d; };
+    const label = (m, i) => `Sticker ${i + 1}, ${NAME[m.type]}, ${m.open ? LEVELS[top(m)] : 'not guessed yet'}`;
+    if (!boxed()) $('pad').replaceChildren();
+    if (mat.kind === 'text') {
+      const out = []; let at = 0;
+      for (const m of marks.filter(m => m.range).sort((p, q) => p.range[0] - q.range[0])) { const i = marks.indexOf(m); out.push(mat.text.slice(at, m.range[0])); const k = el('mark', null, skin(m)); k.tabIndex = 0; k.setAttribute('role', 'button'); k.setAttribute('aria-label', label(m, i)); k.append(look(m, i), mat.text.slice(...m.range)); if (i === sel) k.style.outline = '3px solid var(--ink)'; k.onclick = () => choose(i); k.onkeydown = e => { if (e.key === 'Enter') choose(i); }; out.push(k); at = m.range[1]; }
+      $('text').replaceChildren(...out, mat.text.slice(at)); return;
+    }
+    if (timed()) {
+      const st = $('strip'); st.replaceChildren(...marks.map((m, i) => { const b = btn(null, () => choose(i, true), ''); b.append(look(m, i), m.t != null ? clock(m.t) : 'Whole piece'); b.setAttribute('aria-pressed', i === sel); b.setAttribute('aria-label', label(m, i)); return b; }));
+      if (!marks.length) st.append(el('span', 'Play it, then add a sticker whenever you notice something.')); return;
+    }
+    $('pad').replaceChildren(...marks.flatMap((m, i) => {
+      if (!near(m)) return [];
+      const z = el('div', null, 'zone' + (i === sel ? ' sel' : '')); z.tabIndex = 0; z.setAttribute('role', 'button'); z.setAttribute('aria-label', label(m, i)); z.append(look(m, i));
+      const fit = () => ['left', 'top', 'width', 'height'].forEach((k, j) => z.style[k] = m.box[j] + '%'); fit();
+      const grip = el('b'); if (i === sel) z.append(grip);
+      let from = null, size = false, far = false;
+      z.onpointerdown = e => { if (armed) return; from = [e.clientX, e.clientY, ...m.box]; size = e.target === grip; far = false; dragging = z; z.setPointerCapture(e.pointerId); };
+      z.onpointermove = e => { if (!from) return; const r = $('pad').getBoundingClientRect(), dx = (e.clientX - from[0]) / r.width * 100, dy = (e.clientY - from[1]) / r.height * 100; if (!far && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 5) return; far = true; if (size) { m.box[2] = clamp(from[4] + dx, 8, 100 - m.box[0]); m.box[3] = clamp(from[5] + dy, 8, 100 - m.box[1]); } else { m.box[0] = clamp(from[2] + dx, 0, 100 - m.box[2]); m.box[1] = clamp(from[3] + dy, 0, 100 - m.box[3]); } fit(); if (i === sel) wires(); };
+      z.onpointerup = () => { if (!from) return; from = null; dragging = null; if (far && i === sel) return; choose(i); };
+      z.onpointercancel = () => { from = null; dragging = null; };
+      z.onkeydown = e => { const k = { ArrowLeft: [-2, 0], ArrowRight: [2, 0], ArrowUp: [0, -2], ArrowDown: [0, 2] }[e.key]; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); choose(i); } else if (k && i === sel) { e.preventDefault(); m.box[0] = clamp(m.box[0] + k[0], 0, 100 - m.box[2]); m.box[1] = clamp(m.box[1] + k[1], 0, 100 - m.box[3]); fit(); wires(); } };
+      return [z];
     }));
   }
-  function passages() {
-    const n = $('text'), out = []; let at = 0;
-    for (const [m, i] of marks.map((m, i) => [m, i]).filter(([m]) => m.range).sort((p, q) => p[0].range[0] - q[0].range[0])) {
-      out.push(mat.text.slice(at, m.range[0])); const k = el('mark', mat.text.slice(...m.range), 'l' + top(m) + dim(m)); k.dataset.n = i + 1; k.onclick = () => { if (getSelection().isCollapsed) choose(i); }; out.push(k); at = m.range[1];
-    }
-    n.replaceChildren(...out, mat.text.slice(at));
-  }
   function choose(i, seek) {
-    sel = i; const m = marks[i], p = player();
-    if (seek && m.t != null) { if (p) { p.pause(); p.currentTime = m.t; } else { const f = $('content').querySelector('iframe'); if (f) f.src = mat.site === 'yt' ? `${mat.embed}&start=${Math.floor(m.t)}` : `${mat.embed}#t=${Math.floor(m.t)}s`; } }
+    sel = i; openLaw = null; const m = marks[i];
+    if (seek && m.t != null) { if (player()) player().currentTime = m.t; else if (live != null) say(mat.site === 'yt' ? { event: 'command', func: 'seekTo', args: [m.t, true] } : { method: 'setCurrentTime', value: m.t }); else { const f = $('content').querySelector('iframe'); if (f) f.src = mat.site === 'yt' ? `${mat.embed}&start=${Math.floor(m.t)}` : `${mat.embed}#t=${Math.floor(m.t)}s`; } }
     draw();
   }
-  function detail() {
-    const d = $('detail'), m = marks[sel]; d.replaceChildren();
-    if (!m) { d.append(el('p', 'Nothing is highlighted yet.')); return; }
-    const e = el('div', null, 'edit'), type = pick('type', TYPES, m.type, 'What is this part?'), perm = pick('perm', m.type === 'ai' ? REAL : PERM, m.perm, m.type === 'ai' ? 'Could it pass as real?' : 'Permission');
-    type.onchange = () => { m.type = type.value; m.perm = 'no'; draw(); $('type').focus(); };
-    perm.onchange = () => { m.perm = perm.value; draw(); $('perm')?.focus(); };
-    e.append(type); if (m.type !== 'style') e.append(perm); d.append(e);
-    const b = both(m);
+  function sides() {
+    const m = marks[sel], b = m?.open ? both(m) : null;
     for (const p of ['UK', 'EU']) {
-      const [lv, head, why, ls] = b[p], f = el('div', null, 'find'), bd = el('div', null, 'bd'), ul = el('ul');
-      f.append(el('div', `${p}: ${LEVELS[lv]}`, 'hd l' + lv)); bd.append(el('h3', head), el('p', why));
-      ls.forEach(k => { const li = el('li'), a = el('a', LAWS[k][1]); a.href = LAWS[k][3]; a.target = '_blank'; a.rel = 'noopener noreferrer'; li.append(a, '. ' + LAWS[k][2]); ul.append(li); });
-      bd.append(ul); f.append(bd); d.append(f);
+      const v = el('div', null, 'verdict' + (b ? ' q' + b[p][0] : ''));
+      if (b) v.append(el('p', LEVELS[b[p][0]], 'big'), el('h3', b[p][1]), el('p', b[p][2]));
+      else v.append(el('p', m ? 'What’s your guess?' : 'Nothing stuck yet', 'big'), el('p', m ? 'Pick an answer in the middle to reveal how ' + (p === 'UK' ? 'UK' : 'EU') + ' rules see it.' : 'Drag a sticker onto the material to begin.'));
+      const out = [el('h2', p === 'UK' ? 'United Kingdom' : 'European Union'), v];
+      for (const [ic, name, keys] of GROUPS) {
+        const hit = b ? keys.filter(k => b[p][3].includes(k)) : [], id = p + ic, l = btn(null, () => { openLaw = openLaw === id ? null : id; sides(); wires(); $(p).querySelector(`[data-l="${id}"]`).focus(); }, 'law' + (hit.length ? ' lit' : ''));
+        l.dataset.l = id; l.append(icon(ic), name); l.disabled = !hit.length; if (hit.length) { l.append(el('span', openLaw === id ? 'Close' : 'Read')); l.setAttribute('aria-expanded', openLaw === id); } out.push(l);
+        if (hit.length && openLaw === id) { const d = el('div', null, 'more'); hit.forEach(k => { const q = el('p'), a = el('a', LAWS[k][1]); a.href = LAWS[k][3]; a.target = '_blank'; a.rel = 'noopener noreferrer'; q.append(a, '. ' + LAWS[k][2]); d.append(q); }); out.push(d); }
+      }
+      $(p).replaceChildren(...out);
     }
-    const rm = el('button', 'Remove this highlight'); rm.onclick = () => { marks.splice(sel, 1); sel = Math.min(sel, marks.length - 1); draw(); };
-    d.append(el('p', 'Discuss: ' + ASK[m.type], 'ask'), rm);
   }
-  function put(m) { marks.push({ type: 'work', perm: 'no', ...m }); sel = marks.length - 1; law = null; arm(false); draw(); say('Added. Now say what this part is.'); }
+  function editor() {
+    const m = marks[sel], e = $('edit'); e.replaceChildren();
+    const head = el('div', null, 'line'), h = el('h2', m && NAME[m.type]); h.className = 'grow big'; head.append(h);
+    if (!m) { e.append(el('p', timed() ? 'Tap a sticker above to add it at the current moment.' : mat.kind === 'text' ? 'Drag a sticker onto a sentence, or select some words and tap a sticker.' : 'Drag a sticker onto the picture, or tap a sticker and then the spot.')); return; }
+    const line = (q, opts, get, set, l = el('div', null, 'line')) => { l.append(el('span', q, l === head ? '' : 'grow')); opts.forEach(([v, t]) => { const b = btn(t, () => { const was = levels(); set(v); compare(was); draw(); }); b.setAttribute('aria-pressed', get() === v); l.append(b); }); if (l !== head) e.append(l); };
+    
+    if (mat.kind === 'link') { const i = el('input'); i.setAttribute('aria-label', 'Time in the video'); i.placeholder = 'Time, e.g. 1:24'; i.style.maxWidth = '150px'; i.value = m.t != null ? clock(m.t) : ''; i.onchange = () => { const v = i.value.trim(); if (/^(\d+:)?\d{1,3}:[0-5]?\d$/.test(v)) m.t = v.split(':').reduce((s, n) => s * 60 + +n, 0); else if (!v) delete m.t; else return toast('Type the time like 1:24.'); draw(); }; head.append(i); }
+    e.append(head);
+    if (m.type === 'ai') {
+      line('Could it pass as real?', [['yes', 'Yes'], ['no', 'No']], () => m.perm, v => m.perm = v);
+      line('Is the AI use shown to viewers?', [['yes', 'Yes'], ['no', 'No']], () => S.told, v => S.told = v);
+      line('Who made most of the creative choices?', [['me', 'A person'], ['ai', 'The AI']], () => S.author, v => S.author = v);
+    } else if (m.type !== 'style') line('Permission?', [['yes', 'Yes'], ['unsure', 'Not sure'], ['no', 'No']], () => m.perm, v => m.perm = v, head);
+    head.append(btn('Remove', () => { marks.splice(sel, 1); sel = Math.min(sel, marks.length - 1); draw(); }));
+    if (!m.open) {
+      const g = el('div', null, 'line guess'); g.append(el('strong', 'How risky is it?'));
+      LEVELS.forEach((t, i) => g.append(btn(t, () => reveal(i), 'btn q' + i))); g.append(btn('Show me', () => reveal(null))); e.append(g);
+    } else {
+      const left = marks.filter(x => !x.open).length, l = el('div', null, 'line'); l.append(el('span', (m.guess != null ? (m.hit ? 'Your guess matched. ' : `You guessed “${LEVELS[m.guess].toLowerCase()}”. `) : '') + (score[1] ? `Score ${score[0]} of ${score[1]}.` : ''), 'grow'));
+      if (left) l.append(btn(`Next sticker (${left} left)`, () => choose(marks.findIndex(x => !x.open), true), 'btn on')); if (left || l.textContent) e.append(l);
+    }
+  }
+  function reveal(g) { const m = marks[sel]; m.open = m.flip = true; if (g != null) { m.guess = g; const b = both(m); m.hit = g === b.UK[0] || g === b.EU[0]; score[1]++; if (m.hit) score[0]++; } draw(); $('edit').querySelector('.on')?.focus({ preventScroll: true }); }
+  const levels = () => marks.map(m => m.open ? top(m) : null);
+  function compare(was) { let n = 0; marks.forEach((m, i) => { if (m.open && was[i] !== top(m)) { m.flip = true; n++; } }); const all = was.filter(v => v != null).length; if (all) toast(n ? `${n} of ${all} revealed sticker${all > 1 ? 's' : ''} changed colour.` : 'No colours changed, though the reasons may have.'); }
 
-  /* Drawing a box: drag, or tap for a standard size. */
-  let from = null, ghost = null;
-  function arm(on) { $('pad').classList.toggle('on', on); from = null; ghost?.remove(); ghost = null; }
-  const spot = e => { const r = $('pad').getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 100, (e.clientY - r.top) / r.height * 100].map(v => Math.max(0, Math.min(100, v))); };
-  const span = (a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])];
-  $('pad').onpointerdown = e => { if (!$('pad').classList.contains('on')) return; e.preventDefault(); from = spot(e); $('pad').setPointerCapture(e.pointerId); ghost = el('div', null, 'box l1'); $('pad').append(ghost); };
-  $('pad').onpointermove = e => { if (from) span(from, spot(e)).forEach((v, i) => ghost.style[['left', 'top', 'width', 'height'][i]] = v + '%'); };
-  $('pad').onpointerup = e => { if (!from) return; let b = span(from, spot(e)); if (b[2] < 2 || b[3] < 2) b = [Math.max(0, Math.min(80, from[0] - 10)), Math.max(0, Math.min(80, from[1] - 10)), 20, 20]; put({ box: b, ...(player() ? { t: player().currentTime } : {}) }); };
-  $('pad').onpointercancel = () => arm(false);
+  let wired = '';
+  function wires() {
+    const w = $('wires'), m = marks[sel]; w.replaceChildren(); if (!m?.open || getComputedStyle(w).display === 'none') return;
+    const pin = $('pad').querySelector('.sel .disc') || $('content').querySelector('[aria-pressed=true] .disc') || [...$('content').querySelectorAll('mark')].find(k => k.style.outline)?.querySelector('.disc'); if (!pin) return;
+    const o = $('bench').getBoundingClientRect(), a = pin.getBoundingClientRect(), s = $('stage').getBoundingClientRect(), b = both(m), key = turn + ':' + marks.indexOf(m) + m.type + b.UK[3] + b.EU[3] + b.UK[0] + b.EU[0], anim = key !== wired; wired = key;
+    const y = clamp(a.top + a.height / 2, s.top, s.bottom) - o.top;
+    for (const p of ['UK', 'EU']) for (const l of $(p).querySelectorAll('.lit')) {
+      const r = l.getBoundingClientRect(), left = p === 'UK', x1 = (!left && mat.kind === 'text' ? s.right : a.left + a.width / 2 + (left ? -22 : 22)) - o.left, x2 = (left ? r.right : r.left) - o.left, y2 = r.top + r.height / 2 - o.top, k = (x2 - x1) / 2, d = `M${x1} ${y}C${x1 + k} ${y} ${x2 - k} ${y2} ${x2} ${y2}`;
+      for (const [c, t] of [['#111', 9], [['#fff', '#ffdc1f', '#c4005c'][b[p][0]], 5]]) { const q = document.createElementNS(w.namespaceURI, 'path'); q.setAttribute('d', d); q.style.stroke = c; q.style.strokeWidth = t; w.append(q); if (anim && !matchMedia('(prefers-reduced-motion:reduce)').matches) { const L = q.getTotalLength(); q.animate([{ strokeDasharray: L, strokeDashoffset: L }, { strokeDasharray: L, strokeDashoffset: 0 }], { duration: 600, easing: 'ease-out' }); } }
+    }
+  }
+  const ro = new ResizeObserver(wires); ro.observe($('bench')); ro.observe($('stage'));
 
-  $('add').onmousedown = e => e.preventDefault(); // keep the text selection
-  $('add').onclick = () => {
-    if (mat.kind === 'image' || mat.kind === 'video') { player()?.pause(); arm(true); say('Drag a box around the part, or tap it.'); return; }
-    if (mat.kind === 'audio') return put({ t: player().currentTime });
-    if (mat.kind === 'link') { const v = $('time').value.trim(); if (!/^(\d+:)?\d{1,3}:[0-5]?\d$/.test(v)) { say('Type the time first, for example 1:24.'); $('time').focus(); return; } $('time').value = ''; return put({ t: v.split(':').reduce((s, n) => s * 60 + +n, 0) }); }
-    const s = getSelection(), n = $('text'); if (!s.rangeCount || s.isCollapsed || !n.contains(s.anchorNode) || !n.contains(s.focusNode)) return say('Select some words in the text first.');
-    const r = s.getRangeAt(0), pre = document.createRange(); pre.selectNodeContents(n); pre.setEnd(r.startContainer, r.startOffset);
-    const a = pre.toString().length, b = a + r.toString().length;
-    if (marks.some(m => m.range && a < m.range[1] && b > m.range[0])) return say('That overlaps another highlight, so pick a different passage.');
-    s.removeAllRanges(); put({ range: [a, b] });
-  };
-  $('whole').onclick = () => put({});
+  for (const k in DOCK) DOCK[k].forEach(([v, t]) => { const b = btn(null, () => { const was = levels(); S[k] = v; compare(was); draw(); }, ''); b.dataset.v = v; b.append(icon(v), t); $(k).append(b); });
 
+  /* ---------- adding your own ---------- */
   $('file').onchange = async () => {
-    const f = $('file').files[0]; $('file').value = ''; if (!f) return;
-    const kind = f.type.split('/')[0];
+    const f = $('file').files[0]; $('file').value = ''; if (!f) return; const kind = f.type.split('/')[0];
     if (kind === 'text') return material({ kind: 'text', name: f.name, text: (await f.text()).replace(/\r\n?/g, '\n') });
-    if (!['image', 'audio', 'video'].includes(kind)) return say('That file type can’t be opened. Try an image, audio, video or plain text file.');
-    if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(f);
-    material({ kind, name: f.name, src: url }); const mine = turn;
-    // Provenance marks normally sit near the start or end of a file.
+    if (!['image', 'audio', 'video'].includes(kind)) return toast('Try an image, audio, video or plain text file.');
+    if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(f); material({ kind, name: f.name, src: url }); const mine = turn;
     let s = ''; try { for (const p of f.size > 16e6 ? [f.slice(0, 8e6), f.slice(-8e6)] : [f]) s += new TextDecoder('latin1').decode(await p.arrayBuffer()); } catch { return; }
     if (mine !== turn) return;
     $('info').textContent = /trainedAlgorithmicMedia/i.test(s) ? 'This file carries a hidden tag saying it is AI-generated. The tag has not been verified.' : /c2pa\.(assert|claim|sign|action|hash)/.test(s) ? 'This file carries Content Credentials, a record of how it was made, which may or may not involve AI.' : 'No hidden AI tag was found. That proves little, because tags are often lost when files are shared.';
   };
-  const HOST = 'Linking to or embedding a video that is lawfully online is usually treated differently from copying it. The platform has duties too: in the EU, Article 17 can make video-sharing sites liable for what users upload, while the UK relies more on takedown after a complaint.';
+  const show = which => { const f = $(which + 'form'), other = which === 'link' ? 'text' : 'link', open = $('adder').hidden || f.hidden; $('adder').hidden = !open; f.hidden = !open; $(other + 'form').hidden = true; $(which + 'btn').setAttribute('aria-expanded', open); $(other + 'btn').setAttribute('aria-expanded', false); if (open) f.querySelector('input,textarea').focus(); };
+  $('linkbtn').onclick = () => show('link'); $('textbtn').onclick = () => show('text');
+  $('textform').onsubmit = e => { e.preventDefault(); const t = $('textin').value.trim(); if (!t) return; $('textin').value = ''; material({ kind: 'text', name: 'Pasted text', text: t }); };
+  const HOST = 'Linking to or embedding a video that is lawfully online is usually treated differently from copying it. In the EU, Article 17 can make video-sharing sites liable for what users upload, while the UK relies more on takedown after a complaint.';
   $('linkform').onsubmit = e => {
-    e.preventDefault(); let u; const raw = $('link').value.trim(); try { u = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw); } catch { return say('That does not look like a link.'); }
-    if (!/\./.test(u.hostname) || !/^https?:$/.test(u.protocol)) return say('That does not look like a link.');
+    e.preventDefault(); let u; const raw = $('link').value.trim(); try { u = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw); } catch { return toast('That does not look like a link.'); }
+    if (!/\./.test(u.hostname)) return toast('That does not look like a link.');
     const h = u.hostname.replace(/^(www|m|music)\./, ''); let id, m = { kind: 'link', name: h, href: u.href, info: HOST };
     if (h === 'youtu.be') id = u.pathname.slice(1).split('/')[0]; else if (h === 'youtube.com') id = u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/) || [])[1];
-    if (/^[\w-]{11}$/.test(id || '')) m = { ...m, site: 'yt', embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0` };
-    else if (h === 'vimeo.com' && (id = (u.pathname.match(/^\/(\d+)/) || [])[1])) m = { ...m, site: 'vi', embed: `https://player.vimeo.com/video/${id}?dnt=1` };
+    if (/^[\w-]{11}$/.test(id || '')) m = { ...m, site: 'yt', embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0&enablejsapi=1${/^http/.test(location.origin) ? '&origin=' + encodeURIComponent(location.origin) : ''}` };
+    else if (h === 'vimeo.com' && (id = (u.pathname.match(/^\/(\d+)/) || [])[1])) m = { ...m, site: 'vi', embed: `https://player.vimeo.com/video/${id}?dnt=1&api=1` };
     $('link').value = ''; material(m);
   };
-  $('linkform').noValidate = true;
-  $('textbtn').onclick = () => { const h = $('textform').hidden = !$('textform').hidden; $('textbtn').setAttribute('aria-expanded', !h); if (!h) $('textin').focus(); };
-  $('textform').onsubmit = e => { e.preventDefault(); const t = $('textin').value.trim(); if (!t) return; $('textin').value = ''; $('textbtn').click(); material({ kind: 'text', name: 'Pasted text', text: t }); };
 
-  function set(o) {  Object.entries(o).forEach(([k, v]) => $(k).value = v); }
-  $('ex1').onclick = () => { set({ use: 'sold', purpose: 'plain', author: 'ai', told: 'no' }); material({ kind: 'image', name: 'Example film poster', src: 'data:image/svg+xml,' + encodeURIComponent(POSTER), info: 'An invented poster. Imagine the cat is a famous cartoon and the face is a well-known actor.' },
-    [{ type: 'character', perm: 'no', box: [8, 51, 39, 41] }, { type: 'person', perm: 'no', box: [57, 50, 36, 38] }, { type: 'logo', perm: 'no', box: [67, 90.5, 29, 8] }, { type: 'ai', perm: 'no', box: [1.5, 26, 97, 22] }]); };
-  $('ex2').onclick = () => { const at = (a, b) => { const i = ARTICLE.indexOf(a); return [i, ARTICLE.indexOf(b, i) + b.length]; }; set({ use: 'news', purpose: 'review', author: 'me', told: 'no' }); material({ kind: 'text', name: 'Example news article', text: ARTICLE, info: 'An invented article, with an invented newspaper and actor.' },
-    [{ type: 'work', perm: 'no', range: at('"It is the last', 'giving away."') }, { type: 'ai', perm: 'no', range: at('Residents have', 'going forward.') }, { type: 'person', perm: 'unsure', range: at('Actor Dana', 'building.') }]); };
+  /* ---------- examples ---------- */
+  const svg = s => 'data:image/svg+xml,' + encodeURIComponent(s), k = (type, box, open) => ({ type, box, perm: 'no', open: !!open });
+  const range = (a, b) => { const i = ARTICLE.indexOf(a); return [i, ARTICLE.indexOf(b, i) + b.length]; };
+  const EX = [
+    ['Film poster', svg(POSTER), () => material({ kind: 'image', name: 'Film poster', src: svg(POSTER), info: 'An invented poster. Imagine the cat is a famous cartoon and the face is a well-known actor.' }, [k('character', [3, 38, 27, 59], 1), k('person', [71, 38, 26, 60]), k('logo', [39, 84, 23, 12]), k('ai', [31, 36, 38, 38])], { use: 'sold', purpose: 'plain', author: 'ai', told: 'no' })],
+    ['Dance clip', svg(DANCE), () => material({ kind: 'image', name: 'Dance clip', src: svg(DANCE), info: 'An invented frame from a short video. Imagine the song is in the charts and the painting imitates a living artist.' }, [k('music', [70, 47, 27, 46], 1), k('style', [6, 9, 30, 41]), k('person', [40, 12, 24, 30]), k('logo', [42, 44, 19, 21])], { use: 'social', purpose: 'plain', author: 'me', told: 'no' })],
+    ['News story', svg(PAPER), () => material({ kind: 'text', name: 'News story', text: ARTICLE, info: 'An invented article, with an invented newspaper and actor.' }, [{ type: 'work', perm: 'no', open: true, range: range('"It is the last', 'giving away."') }, { type: 'ai', perm: 'no', range: range('Residents have', 'going forward.') }, { type: 'person', perm: 'unsure', range: range('Actor Dana', 'building.') }], { use: 'news', purpose: 'review', author: 'me', told: 'no' })]
+  ];
+  $('choose').prepend(...EX.map(([n, src, go]) => { const b = btn(null, go, 'thumb'); b.dataset.n = n; const i = el('img'); i.src = src; i.alt = ''; b.append(i, el('span', n)); return b; }));
 
   $('copy').onclick = async () => {
-    const out = ['AI RIGHTS WORKBENCH', 'Material: ' + mat.name + (mat.href ? ' ' + mat.href : ''), ...FACTS.map(([id, q]) => `${q} ${$(id).selectedOptions[0].textContent}`)];
-    marks.forEach((m, i) => { const b = both(m); out.push('', `${i + 1}. ${TYPES.find(t => t[0] === m.type)[1]}${m.t != null ? ' at ' + clock(m.t) : ''}${m.type === 'style' ? '' : ' (' + (m.type === 'ai' ? REAL : PERM).find(o => o[0] === m.perm)[1].toLowerCase() + ')'}`); if (m.range) out.push('   ' + mat.text.slice(...m.range)); for (const p of ['UK', 'EU']) out.push(`   ${p}, ${LEVELS[b[p][0]].toLowerCase()}: ${b[p][1]}. ${b[p][2]}`, ...b[p][3].map(k => `      ${LAWS[k][1]} ${LAWS[k][3]}`)); });
+    const pickd = (k, v) => DOCK[k].find(o => o[0] === v)[1];
+    const out = ['AI RIGHTS WORKBENCH', 'Material: ' + mat.name + (mat.href ? ' ' + mat.href : ''), `Appears: ${pickd('use', S.use).toLowerCase()}. Used: ${pickd('purpose', S.purpose).toLowerCase()}.`];
+    marks.forEach((m, i) => { const b = both(m); out.push('', `${i + 1}. ${NAME[m.type]}${mat.kind !== 'image' && m.t != null ? ' at ' + clock(m.t) : ''}${m.type === 'style' ? '' : ' (' + (m.type === 'ai' ? REAL : PERM).find(o => o[0] === m.perm)[1].toLowerCase() + ')'}`); if (m.range) out.push('   ' + mat.text.slice(...m.range)); if (m.guess != null) out.push('   My guess: ' + LEVELS[m.guess].toLowerCase()); for (const p of ['UK', 'EU']) out.push(`   ${p}, ${LEVELS[b[p][0]].toLowerCase()}: ${b[p][1]}. ${b[p][2]}`, ...b[p][3].map(q => `      ${LAWS[q][1]} ${LAWS[q][3]}`)); });
     out.push('', 'Teaching aid, not legal advice. Law as reported on 26 December 2026.');
-    const o = $('out'); o.value = out.join('\n'); o.hidden = false;
-    try { await navigator.clipboard.writeText(o.value); $('copied').textContent = 'Copied, and shown below.'; } catch { o.select(); $('copied').textContent = 'Copying was blocked, so select the text below and copy it.'; }
+    const o = $('out'); o.value = out.join('\n'); o.hidden = false; try { await navigator.clipboard.writeText(o.value); toast('Findings copied.'); } catch { o.select(); toast('Copying was blocked, so copy the selected text yourself.'); }
   };
-  $('ex1').click();
+  EX[0][2]();
 }
 </script>
 </body>
