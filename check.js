@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const el = (t, text, cls) => { const e = document.createElement(t); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   const out = (text, href) => { const a = el('a', text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
-  let mode, mat = null, use = null, parts = new Set(), none = false, url = null, turn = 0;
+  let mode, mat = null, use = null, parts = new Set(), none = false, url = null, turn = 0, touched = new Set(), clues = [];
 
   function start() {
     mode = location.hash === '#found' ? 'found' : 'own'; const own = mode === 'own';
@@ -12,7 +12,7 @@
     $('q2').textContent = 'What do you want to do with it?'; $('q3').textContent = own ? 'Does it include anything that isn’t entirely yours?' : 'What else is in it?';
     use = null; parts = new Set(); none = false; clear(); scrollTo(0, 0);
   }
-  function clear() { turn++; mat = null; if (url) URL.revokeObjectURL(url); url = null; $('media').replaceChildren(); $('err').textContent = ''; draw(); }
+  function clear() { turn++; mat = null; use = null; parts = new Set(); none = false; touched = new Set(); clues = []; $('found').textContent = ''; if (url) URL.revokeObjectURL(url); url = null; $('media').replaceChildren(); $('err').textContent = ''; draw(); }
 
   function add(m) {
     turn++; mat = m; $('err').textContent = ''; let n;
@@ -22,6 +22,17 @@
     $('media').replaceChildren(n); $('what').replaceChildren(m.embed ? out('Open on ' + m.name, m.href) : document.createTextNode(m.name)); draw(); $('s2').scrollIntoView({ block: 'nearest' });
   }
 
+  /* Runs each check in turn, shows what it noticed and ticks suggestions the student hasn't already dealt with. */
+  async function look(jobs, end) {
+    const mine = turn, box = $('found'); let failed = 0; clues = []; box.textContent = 'Looking at what’s in it…';
+    for (const job of jobs) {
+      let got = []; try { got = await job(); } catch { failed++; } if (mine !== turn) return;
+      for (const [part, say] of got) if (!clues.some(c => c[1] === say)) { clues.push([part, say]); if (!touched.has(part) && !none && PARTS[part]?.[mode]) parts.add(part); }
+      const list = clues.map(c => c[1]); box.textContent = (list.length ? 'Noticed ' + (list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list.at(-1) : list[0]) + '.' : '') + (job === jobs.at(-1) ? '' : ' Still looking…'); draw();
+    }
+    if (!clues.length) box.textContent = 'Nothing recognised, which doesn’t mean it is clear to use.'; if (failed) box.textContent = mat.embed ? 'The player didn’t share a title, so choose what applies yourself.' : box.textContent + ' Some checks couldn’t run in this browser.'; if (end) box.textContent += ' ' + end;
+  }
+
   function options(box, list, on, pick) {
     box.replaceChildren(...list.map(([v, t]) => { const b = el('button', t, 'opt'); b.type = 'button'; b.dataset.v = v; b.setAttribute('aria-pressed', on(v)); b.onclick = () => { pick(v); draw(); box.querySelector(`[data-v="${v}"]`).focus({ preventScroll: true }); }; return b; }));
   }
@@ -29,9 +40,9 @@
   const tip = p => p === 'work' && mat.kind === 'link' && ['repost', 'reuse'].includes(use) ? ' Sharing the link or embedding the original is usually safer than uploading a copy.' : '';
 
   function draw() {
-    $('s1').hidden = !!mat; $('view').hidden = $('s2').hidden = !mat; $('s3').hidden = !mat || !use;
+    $('hint').textContent = clues.some(c => PARTS[c[0]]?.[mode]) ? 'Suggestions are ticked. Change any that are wrong and add what was missed.' : 'Choose any that apply.'; $('s1').hidden = !!mat; $('view').hidden = $('s2').hidden = !mat; $('s3').hidden = !mat || !use;
     options($('uses'), USES[mode], v => v === use, v => use = v);
-    options($('parts'), [...Object.entries(PARTS).filter(([, x]) => x[mode]).map(([k, x]) => [k, x[mode]]), ['none', 'None of these']], v => v === 'none' ? none : parts.has(v), v => { if (v === 'none') { none = !none; parts.clear(); } else { none = false; parts.has(v) ? parts.delete(v) : parts.add(v); } });
+    options($('parts'), [...Object.entries(PARTS).filter(([, x]) => x[mode]).map(([k, x]) => [k, x[mode]]), ['none', 'None of these']], v => v === 'none' ? none : parts.has(v), v => { touched.add(v); if (v === 'none') { none = !none; parts.clear(); } else { none = false; parts.has(v) ? parts.delete(v) : parts.add(v); } });
     const ready = mat && use && (none || parts.size); $('s4').hidden = !ready; $('out').hidden = true; $('done').textContent = ''; if (!ready) return $('cards').replaceChildren();
     $('cards').replaceChildren(...answers().map(({ p, name, a: [lv, todo, study, uk, eu, word] }) => {
       const c = el('article'), h = el('header'), g = el('div', null, 'map'), d = el('div', null, 'say');
@@ -45,22 +56,24 @@
 
   $('file').onchange = async () => {
     const f = $('file').files[0]; $('file').value = ''; if (!f) return; const kind = f.type.split('/')[0];
-    if (kind === 'text') return add({ kind: 'text', name: f.name, text: await f.text() });
+    const named = async () => Recognise.words(f.name.replace(/[_.]+/g, ' '), 'file name');
+    if (kind === 'text') { const text = await f.text(); add({ kind, name: f.name, text }); return look([named, async () => Recognise.words(text, 'text')]); }
     if (!['image', 'audio', 'video'].includes(kind)) return $('err').textContent = 'That file can’t be opened here. Try an image, audio, video or plain text file.';
-    url = URL.createObjectURL(f); add({ kind, name: f.name, src: url }); const mine = turn;
-    let s = ''; try { for (const p of f.size > 16e6 ? [f.slice(0, 8e6), f.slice(-8e6)] : [f]) s += new TextDecoder('latin1').decode(await p.arrayBuffer()); } catch { return; }
-    if (mine === turn && /trainedAlgorithmicMedia/i.test(s)) $('what').textContent += '. A hidden tag in this file says it was made with AI.';
+    url = URL.createObjectURL(f); add({ kind, name: f.name, src: url }); const src = url, n = $('media').firstChild;
+    look([named, () => Recognise.labels(f), ...(kind === 'image' ? [() => Recognise.image(n)] : []), ...(kind === 'video' ? [() => Recognise.video(src)] : []), ...(kind !== 'image' ? [() => Recognise.sound(f)] : [])]);
   };
   $('linkform').onsubmit = e => {
     e.preventDefault(); let u; const raw = $('link').value.trim(); try { u = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw); } catch { u = null; }
     if (!u || !u.hostname.includes('.')) return $('err').textContent = 'That doesn’t look like a link. Copy the full web address and try again.';
     const h = u.hostname.replace(/^(www|m|music)\./, ''); let id, m = { kind: 'link', name: h, href: u.href };
     if (h === 'youtu.be') id = u.pathname.slice(1).split('/')[0]; else if (h === 'youtube.com') id = u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/) || [])[1];
-    if (/^[\w-]{11}$/.test(id || '')) m = { ...m, name: 'YouTube', embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0` };
-    else if (h === 'vimeo.com' && (id = (u.pathname.match(/^\/(\d+)/) || [])[1])) m = { ...m, name: 'Vimeo', embed: `https://player.vimeo.com/video/${id}?dnt=1` };
-    $('link').value = ''; add(m);
+    if (/^[\w-]{11}$/.test(id || '')) m = { ...m, name: 'YouTube', embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}` };
+    else if (h === 'vimeo.com' && (id = (u.pathname.match(/^\/(\d+)/) || [])[1])) m = { ...m, name: 'Vimeo', embed: `https://player.vimeo.com/video/${id}?dnt=1&api=1` };
+    $('link').value = ''; add(m); const n = $('media').firstChild;
+    if (m.embed) look([async () => { const t = await Recognise.title(n); if (!t) throw 0; return [[null, `the title “${t}”`], ...Recognise.words(t, 'title')]; }], 'A link only gives its title, so upload a screenshot if you want the picture checked.');
+    else $('found').textContent = 'The tool can’t see inside this site, so choose what applies yourself.';
   };
-  $('example').onclick = () => add({ kind: 'image', name: mode === 'own' ? 'Example: a student film poster (invented)' : 'Example: a frame from a dance video (invented)', src: 'data:image/svg+xml,' + encodeURIComponent(mode === 'own' ? POSTER : DANCE) });
+  $('example').onclick = () => { add({ kind: 'image', name: mode === 'own' ? 'Example: a student film poster (invented)' : 'Example: a frame from a dance video (invented)', src: 'data:image/svg+xml,' + encodeURIComponent(mode === 'own' ? POSTER : DANCE) }); const n = $('media').firstChild; look([() => Recognise.image(n)]); };
   $('change').onclick = () => { clear(); $('link').focus(); };
   $('copy').onclick = async () => {
     const t = [document.title, mat.href || mat.name, 'Plan: ' + USES[mode].find(x => x[0] === use)[1]];

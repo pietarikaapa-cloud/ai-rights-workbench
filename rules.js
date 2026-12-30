@@ -36,6 +36,18 @@ const SHORT = {
   eucopy: 'Copyright directive (2001/29)', eudsm: 'Digital single market directive', eupel: 'Pastiche (Pelham II ruling)', eu50: 'Labelling AI content (AI Act, Article 50)', eu53: 'Duties on AI model makers (AI Act, Article 53)'
 };
 
+/* Words the tool looks for in titles, file names and pictures: [part to suggest, what to call it, words split by |]. Leave out everyday words such as Apple or Shell. */
+const CLUE_WORDS = [
+  ['work', 'a picture agency or stock library', 'getty ?images|shutterstock|i?stock ?photo|alamy|adobe stock|dreamstime|depositphotos|123rf|reuters|pa images'],
+  ['work', 'a film or television clip', 'official trailer|teaser trailer|trailer|movie clip|film clip|full movie|full episode|deleted scene'],
+  ['music', 'a song', 'official music video|music video|official audio|official video|lyric video|lyrics|remix|mashup|cover song|cover version|karaoke|soundtrack|instrumental|live session|vevo|feat\\.?|ft\\.'],
+  ['character', 'a known character', 'batman|superman|wonder woman|spider-?man|iron man|the hulk|deadpool|joker|darth vader|yoda|harry potter|hogwarts|mickey mouse|minnie mouse|donald duck|winnie[- ]the[- ]pooh|elsa|shrek|minions?|super mario|pok[eé]mon|pikachu|hello kitty|james bond|sherlock holmes|bugs bunny|homer simpson|the simpsons|spongebob|peppa pig|paddington|barbie|naruto|totoro|sonic the hedgehog|lara croft'],
+  ['logo', 'a brand', 'nike|adidas|puma|reebok|gucci|prada|chanel|louis vuitton|zara|coca[- ]?cola|pepsi|mcdonald[’\']?s|burger king|starbucks|kfc|red bull|heineken|google|youtube|facebook|instagram|tiktok|netflix|disney\\+?|spotify|amazon|microsoft|samsung|sony|playstation|xbox|nintendo|lego|ikea|bbc|toyota|bmw|mercedes|ferrari|tesla|norrvik'],
+  ['person', 'a real person', 'interview|press conference|podcast|speech by|deep ?fakes?|voice clon(?:e|ing)|face ?swap'],
+  ['style', 'an artist’s style', '(?:in the )?style of|inspired by|studio ghibli|ghibli[- ]style|van gogh|picasso|banksy|warhol|basquiat|frida kahlo|hockney|kusama'],
+  ['ai', 'AI', 'ai[- ]generated|made with ai|generated (?:by|with) ai|ai (?:cover|art|video|film|music|song|voice)|deep ?fakes?|midjourney|dall[-·]?e|stable diffusion|chatgpt|sora|runway|suno|udio|elevenlabs|firefly']
+];
+
 /* What a piece of work can contain. "own" and "found" are the wording on the two check pages. */
 const PARTS = {
   mine: { name: 'Your own contribution' },
