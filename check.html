@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src blob: data:; media-src blob:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="style.css">
+<title>Check a work</title>
+</head>
+<body>
+<header><a class="brand" href="index.html">AI rights workbench</a><nav><a href="law.html">Law</a><a href="scholarship.html">Scholarship</a></nav></header>
+<main>
+<h1 id="title"></h1><p class="swap"><a id="swap"></a></p>
+<section id="s1"><h2>Add it</h2>
+<div class="add"><label class="btn main"><input type="file" id="file" accept="image/*,audio/*,video/*,.txt">Upload a file</label>
+<form id="linkform" novalidate><input type="url" id="link" aria-label="Link" placeholder="or paste a link, such as YouTube"><button class="btn">Add</button></form></div>
+<p class="note">Nothing to hand? <button class="text" id="example">Use an example</button></p><p id="err" role="alert"></p></section>
+<section id="view" hidden><div id="media"></div><p class="note"><span id="what"></span> <button class="text" id="change">Change</button></p></section>
+<section id="s2" hidden><h2 id="q2"></h2><div class="opts" id="uses"></div></section>
+<section id="s3" hidden><h2 id="q3"></h2><p class="note">Choose any that apply.</p><div class="opts" id="parts"></div></section>
+<section id="s4" hidden><h2 id="q4" tabindex="-1">What applies</h2><div id="cards" aria-live="polite"></div>
+<div class="add"><button class="btn" id="copy">Copy this summary</button><span id="done" role="status"></span></div><textarea id="out" rows="8" readonly hidden aria-label="Summary"></textarea></section>
+<p class="foot">Your files stay in your browser. A YouTube or Vimeo link loads that company’s player, which can see that someone is watching. This is a simplified teaching guide, not legal advice.</p>
+</main>
+<script src="rules.js"></script><script src="check.js"></script>
+</body>
+</html>

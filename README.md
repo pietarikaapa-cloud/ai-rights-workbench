@@ -1,13 +1,18 @@
 # AI rights workbench
 
-An interactive classroom page on media, generative AI and intellectual property, built around the job of rights clearance. Students add an image, audio, video, text or link, tag the parts that are borrowed or made with AI, and judge how risky each one is. The page then connects each tag to the UK and EU laws involved and shows who would clear it on a production, who to contact and what paperwork is needed. A clearance log keeps track of whether the work is ready to release.
+A free classroom tool for students to check creative work against copyright, IP and AI rules in the UK and EU.
 
-Everything is in `index.html`, with no accounts, cookies or analytics of its own. Files and pasted text stay in the browser. YouTube and Vimeo links load that company's player, which can see the visitor; a content security policy blocks all other outgoing requests. YouTube videos need the page to be on a website, so they may not play when the file is opened directly from a computer.
+Open it at https://pietarikaapa-cloud.github.io/ai-rights-workbench/
 
-The tool does not recognise works, music or faces. It applies fixed rules to the tags students place.
+It has four pages:
 
-Clearance roles, contacts and paperwork are in the `CLEAR` list in `index.html`. They describe general UK practice.
+- `index.html` asks whether to check your own work or existing work
+- `check.html` takes a file or link and shows which laws apply, what to do and what is possible in research
+- `law.html` lists laws, guides and cases
+- `scholarship.html` lists academic reading
 
-To update the law, edit the section marked LEGAL CONTENT in `index.html`, along with the dates in the footer and the copied findings. The positions were compiled on 26 December 2026, partly from legal commentary, and should be checked against the linked sources before teaching.
+There is no sign-in, tracking or storage. Files stay in the browser. YouTube and Vimeo links load those companies' players, which can see that someone is watching.
 
-The typeface is Instrument Sans, used under the SIL Open Font License 1.1.
+To change any wording, law or reading, edit `rules.js`. The date at the top of that file is when the law was last checked.
+
+This is a simplified teaching guide, not legal advice. The font is Instrument Sans, under the SIL Open Font License.

@@ -1,0 +1,72 @@
+/* Runs the check page. Nothing is sent anywhere or stored. */
+{
+  const $ = id => document.getElementById(id);
+  const el = (t, text, cls) => { const e = document.createElement(t); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+  const out = (text, href) => { const a = el('a', text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+  let mode, mat = null, use = null, parts = new Set(), none = false, url = null, turn = 0;
+
+  function start() {
+    mode = location.hash === '#found' ? 'found' : 'own'; const own = mode === 'own';
+    document.title = $('title').textContent = own ? 'Check my own work' : 'Check existing work';
+    $('swap').textContent = own ? 'Check existing work instead' : 'Check my own work instead'; $('swap').href = own ? '#found' : '#own';
+    $('q2').textContent = 'What do you want to do with it?'; $('q3').textContent = own ? 'Does it include anything that isn’t entirely yours?' : 'What else is in it?';
+    use = null; parts = new Set(); none = false; clear(); scrollTo(0, 0);
+  }
+  function clear() { turn++; mat = null; if (url) URL.revokeObjectURL(url); url = null; $('media').replaceChildren(); $('err').textContent = ''; draw(); }
+
+  function add(m) {
+    turn++; mat = m; $('err').textContent = ''; let n;
+    if (m.kind === 'text') n = el('div', m.text, 'words');
+    else if (m.kind === 'link') { if (m.embed) { n = el('iframe'); n.title = 'Video'; n.allow = 'encrypted-media; fullscreen; picture-in-picture'; n.allowFullscreen = true; n.referrerPolicy = 'strict-origin-when-cross-origin'; n.src = m.embed; } else { n = el('p', null, 'words'); n.append(out(m.href, m.href)); } }
+    else { n = el(m.kind === 'image' ? 'img' : m.kind); if (m.kind === 'image') n.alt = m.name; else n.controls = true; n.src = m.src; }
+    $('media').replaceChildren(n); $('what').replaceChildren(m.embed ? out('Open on ' + m.name, m.href) : document.createTextNode(m.name)); draw(); $('s2').scrollIntoView({ block: 'nearest' });
+  }
+
+  function options(box, list, on, pick) {
+    box.replaceChildren(...list.map(([v, t]) => { const b = el('button', t, 'opt'); b.type = 'button'; b.dataset.v = v; b.setAttribute('aria-pressed', on(v)); b.onclick = () => { pick(v); draw(); box.querySelector(`[data-v="${v}"]`).focus({ preventScroll: true }); }; return b; }));
+  }
+  const answers = () => [mode === 'own' ? 'mine' : 'work', ...Object.keys(PARTS).filter(p => parts.has(p))].map(p => ({ p, name: p === 'work' && mode === 'found' ? PARTS.work.whole : PARTS[p].name, a: check(p, use) }));
+  const tip = p => p === 'work' && mat.kind === 'link' && ['repost', 'reuse'].includes(use) ? ' Sharing the link or embedding the original is usually safer than uploading a copy.' : '';
+
+  function draw() {
+    $('s1').hidden = !!mat; $('view').hidden = $('s2').hidden = !mat; $('s3').hidden = !mat || !use;
+    options($('uses'), USES[mode], v => v === use, v => use = v);
+    options($('parts'), [...Object.entries(PARTS).filter(([, x]) => x[mode]).map(([k, x]) => [k, x[mode]]), ['none', 'None of these']], v => v === 'none' ? none : parts.has(v), v => { if (v === 'none') { none = !none; parts.clear(); } else { none = false; parts.has(v) ? parts.delete(v) : parts.add(v); } });
+    const ready = mat && use && (none || parts.size); $('s4').hidden = !ready; $('out').hidden = true; $('done').textContent = ''; if (!ready) return $('cards').replaceChildren();
+    $('cards').replaceChildren(...answers().map(({ p, name, a: [lv, todo, study, uk, eu, word] }) => {
+      const c = el('article'), h = el('header'), g = el('div', null, 'map'), d = el('div', null, 'say');
+      h.append(el('h3', name), el('span', word || WORDS[lv], 'pill p' + lv));
+      for (const [place, keys] of [['UK', uk], ['EU', eu]]) { const b = el('div', null, 'branch'), ul = el('ul'); b.append(el('b', place)); keys.forEach(k => { const li = el('li'), a = out(SHORT[k] || LAWS[k][1], LAWS[k][3]); a.title = LAWS[k][2]; li.append(a); ul.append(li); }); b.append(ul); g.append(b); }
+      d.append(el('h4', 'What to do'), el('p', todo + tip(p)), el('h4', p === 'mine' ? 'Good practice' : 'For study and research'), el('p', study));
+      const m = el('p', null, 'more'), t = p === 'mine' ? 'work' : p; m.append(out('More on the law', 'law.html#' + t), out('Read the scholarship', 'scholarship.html#' + (p === 'mine' ? 'ai' : t))); d.append(m);
+      c.append(h, g, d); return c;
+    }));
+  }
+
+  $('file').onchange = async () => {
+    const f = $('file').files[0]; $('file').value = ''; if (!f) return; const kind = f.type.split('/')[0];
+    if (kind === 'text') return add({ kind: 'text', name: f.name, text: await f.text() });
+    if (!['image', 'audio', 'video'].includes(kind)) return $('err').textContent = 'That file can’t be opened here. Try an image, audio, video or plain text file.';
+    url = URL.createObjectURL(f); add({ kind, name: f.name, src: url }); const mine = turn;
+    let s = ''; try { for (const p of f.size > 16e6 ? [f.slice(0, 8e6), f.slice(-8e6)] : [f]) s += new TextDecoder('latin1').decode(await p.arrayBuffer()); } catch { return; }
+    if (mine === turn && /trainedAlgorithmicMedia/i.test(s)) $('what').textContent += '. A hidden tag in this file says it was made with AI.';
+  };
+  $('linkform').onsubmit = e => {
+    e.preventDefault(); let u; const raw = $('link').value.trim(); try { u = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw); } catch { u = null; }
+    if (!u || !u.hostname.includes('.')) return $('err').textContent = 'That doesn’t look like a link. Copy the full web address and try again.';
+    const h = u.hostname.replace(/^(www|m|music)\./, ''); let id, m = { kind: 'link', name: h, href: u.href };
+    if (h === 'youtu.be') id = u.pathname.slice(1).split('/')[0]; else if (h === 'youtube.com') id = u.searchParams.get('v') || (u.pathname.match(/^\/(?:shorts|live|embed)\/([^/]+)/) || [])[1];
+    if (/^[\w-]{11}$/.test(id || '')) m = { ...m, name: 'YouTube', embed: `https://www.youtube-nocookie.com/embed/${id}?rel=0` };
+    else if (h === 'vimeo.com' && (id = (u.pathname.match(/^\/(\d+)/) || [])[1])) m = { ...m, name: 'Vimeo', embed: `https://player.vimeo.com/video/${id}?dnt=1` };
+    $('link').value = ''; add(m);
+  };
+  $('example').onclick = () => add({ kind: 'image', name: mode === 'own' ? 'Example: a student film poster (invented)' : 'Example: a frame from a dance video (invented)', src: 'data:image/svg+xml,' + encodeURIComponent(mode === 'own' ? POSTER : DANCE) });
+  $('change').onclick = () => { clear(); $('link').focus(); };
+  $('copy').onclick = async () => {
+    const t = [document.title, mat.href || mat.name, 'Plan: ' + USES[mode].find(x => x[0] === use)[1]];
+    for (const { p, name, a: [lv, todo, study, uk, eu, word] } of answers()) t.push('', `${name}: ${word || WORDS[lv]}`, todo + tip(p), study, ...[...uk, ...eu].map(k => `${LAWS[k][0]}: ${LAWS[k][1]} ${LAWS[k][3]}`));
+    t.push('', `Teaching guide, not legal advice. Law checked on ${CHECKED}.`); $('out').value = t.join('\n');
+    try { await navigator.clipboard.writeText($('out').value); $('done').textContent = 'Copied'; } catch { $('out').hidden = false; $('out').select(); $('done').textContent = 'Copy the text below'; }
+  };
+  addEventListener('hashchange', start); start();
+}
