@@ -28,18 +28,46 @@ const Recognise = (() => {
   const faceClue = n => ['person', n > 1 ? 'faces' : 'a face'];
   const textClues = t => t ? [[null, `the words “${t.length > 60 ? t.slice(0, 60).trim() + '…' : t}”`], ...words(t, 'picture')] : [];
 
+  /* Looks for known characters, logos and art styles by sight. A view is a small copy of the whole picture or part of it. */
+  function views(src, w, h, parts = true) {
+    const s = Math.min(w, h) * .62, cut = parts ? [[0, 0], [w - s, 0], [0, h - s], [w - s, h - s], [(w - s) / 2, (h - s) / 2]] : [];
+    return [[0, 0, w, h], ...cut.map(([x, y]) => [x, y, s, s])].map(([x, y, a, b], i) => {
+      let c = document.createElement('canvas'), k = c.getContext('2d'), m = Math.min(1, 896 / Math.max(a, b)); c.width = Math.max(224, a * m); c.height = Math.max(224, b * m);
+      k.fillStyle = '#fff'; k.fillRect(0, 0, c.width, c.height); k.imageSmoothingQuality = 'high'; k.drawImage(src, x, y, a, b, 0, 0, c.width, c.height);
+      const o = document.createElement('canvas'); o.width = o.height = 224; const q = o.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, 224, 224);
+      return { whole: !i, pixels: q.getImageData(0, 0, 224, 224).data };
+    });
+  }
+  let worker, count = 0;
+  const see = pixels => new Promise((ok, no) => {
+    worker ||= new Worker(base + 'sight-worker.js', { type: 'module' }); const id = ++count, w = worker;
+    const off = () => { w.removeEventListener('message', hear); w.removeEventListener('error', bad); };
+    const hear = ({ data }) => { if (data.id === id) { off(); data.error ? no(data.error) : ok(data); } }, bad = e => { off(); worker = null; no(e); };
+    w.addEventListener('message', hear); w.addEventListener('error', bad); w.postMessage({ id, pixels });
+  });
+  async function sight(list) {
+    const clues = [], say = { character: n => 'what looks like ' + n, logo: n => `what looks like the ${n} logo`, style: n => `a look similar to the work of ${n}` };
+    for (const { whole, pixels } of list) {
+      const { part, name, sure } = await see(pixels); if (sure < (whole ? .5 : .6)) continue;
+      const clue = say[part] && (whole || part !== 'style') ? [part, say[part](name)] : whole && part === 'logo?' ? ['logo', 'what looks like a logo'] : whole && part === 'cartoon?' ? [null, 'what looks like a cartoon or comic'] : null;
+      if (clue && !clues.some(c => c[1] === clue[1])) clues.push(clue);
+    }
+    return clues.some(c => c[0] === 'character') ? clues.filter(c => c[0]) : clues;
+  }
+
   async function image(el) {
     await el.decode().catch(() => {}); const w = el.naturalWidth || 900, h = el.naturalHeight || 600, n = await hasFace(el, w, h);
     return [...(n ? [faceClue(n)] : []), ...textClues(await read(el, w, h))];
   }
   /* Samples a handful of moments, on a separate copy so that the student's player is left alone. */
-  async function video(url) {
+  async function video(url, keep) {
     const v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.src = url;
     const wait = (n, ms = 8000) => new Promise((ok, no) => { v.addEventListener(n, ok, { once: true }); v.addEventListener('error', no, { once: true }); setTimeout(no, ms); });
     await wait('loadeddata'); if (!isFinite(v.duration)) { const w = wait('durationchange'); v.currentTime = 1e7; await w.catch(() => {}); }
     const len = isFinite(v.duration) ? v.duration : 1; let most = 0, text = '';
     for (const p of [.08, .25, .42, .6, .77, .92]) {
       const s = wait('seeked'); v.currentTime = len * p; await s; most = Math.max(most, await hasFace(v, v.videoWidth, v.videoHeight));
+      keep.push(...views(v, v.videoWidth, v.videoHeight, p === .42));
       if (p === .08 || p === .42 || p === .77) { const t = await read(v, v.videoWidth, v.videoHeight); if (t && !text.includes(t)) text += (text && ' ') + t; }
     }
     v.removeAttribute('src'); v.load(); return [...(most ? [faceClue(most)] : []), ...textClues(text)];
@@ -78,5 +106,6 @@ const Recognise = (() => {
       const tick = setInterval(ask, 600), stop = setTimeout(() => end(''), 12000); addEventListener('message', hear);
     });
   }
-  return { words, image, video, sound, labels, title };
+  const look = async el => { await el.decode().catch(() => {}); return sight(views(el, el.naturalWidth || 900, el.naturalHeight || 600)); };
+  return { words, image, look, video, sight, sound, labels, title };
 })();

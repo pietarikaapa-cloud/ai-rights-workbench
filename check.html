@@ -2,10 +2,14 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; font-src 'self'; img-src blob: data:; media-src blob:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; manifest-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src blob:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#24272b">
 <title>Check a work</title>
 </head>
 <body>
@@ -24,5 +28,6 @@
 <p class="foot">Your files stay in your browser, and so does the recognition. A YouTube or Vimeo link loads that company’s player, which can see that someone is watching. This is a simplified teaching guide, not legal advice.</p>
 </main>
 <script src="rules.js"></script><script src="recognise.js"></script><script src="check.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

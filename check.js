@@ -28,7 +28,7 @@
     for (const job of jobs) {
       let got = []; try { got = await job(); } catch { failed++; } if (mine !== turn) return;
       for (const [part, say] of got) if (!clues.some(c => c[1] === say)) { clues.push([part, say]); if (!touched.has(part) && !none && PARTS[part]?.[mode]) parts.add(part); }
-      const list = clues.map(c => c[1]); box.textContent = (list.length ? 'Noticed ' + (list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list.at(-1) : list[0]) + '.' : '') + (job === jobs.at(-1) ? '' : ' Still looking…'); draw();
+      const list = clues.map(c => c[1]); box.textContent = (list.length ? 'Noticed ' + (list.length > 1 ? list.slice(0, -1).join(', ') + ' and ' + list.at(-1) : list[0]) + '.' : '') + (job === jobs.at(-1) ? '' : ' Still looking. The first time takes longer.'); draw();
     }
     if (!clues.length) box.textContent = 'Nothing recognised, which doesn’t mean it is clear to use.'; if (failed) box.textContent = mat.embed ? 'The player didn’t share a title, so choose what applies yourself.' : box.textContent + ' Some checks couldn’t run in this browser.'; if (end) box.textContent += ' ' + end;
   }
@@ -59,8 +59,8 @@
     const named = async () => Recognise.words(f.name.replace(/[_.]+/g, ' '), 'file name');
     if (kind === 'text') { const text = await f.text(); add({ kind, name: f.name, text }); return look([named, async () => Recognise.words(text, 'text')]); }
     if (!['image', 'audio', 'video'].includes(kind)) return $('err').textContent = 'That file can’t be opened here. Try an image, audio, video or plain text file.';
-    url = URL.createObjectURL(f); add({ kind, name: f.name, src: url }); const src = url, n = $('media').firstChild;
-    look([named, () => Recognise.labels(f), ...(kind === 'image' ? [() => Recognise.image(n)] : []), ...(kind === 'video' ? [() => Recognise.video(src)] : []), ...(kind !== 'image' ? [() => Recognise.sound(f)] : [])]);
+    url = URL.createObjectURL(f); add({ kind, name: f.name, src: url }); const src = url, n = $('media').firstChild, keep = [];
+    look([named, () => Recognise.labels(f), ...(kind === 'image' ? [() => Recognise.image(n), () => Recognise.look(n)] : []), ...(kind === 'video' ? [() => Recognise.video(src, keep)] : []), ...(kind !== 'image' ? [() => Recognise.sound(f)] : []), ...(kind === 'video' ? [() => Recognise.sight(keep)] : [])]);
   };
   $('linkform').onsubmit = e => {
     e.preventDefault(); let u; const raw = $('link').value.trim(); try { u = new URL(/^https?:/i.test(raw) ? raw : 'https://' + raw); } catch { u = null; }
@@ -73,7 +73,7 @@
     if (m.embed) look([async () => { const t = await Recognise.title(n); if (!t) throw 0; return [[null, `the title “${t}”`], ...Recognise.words(t, 'title')]; }], 'A link only gives its title, so upload a screenshot if you want the picture checked.');
     else $('found').textContent = 'The tool can’t see inside this site, so choose what applies yourself.';
   };
-  $('example').onclick = () => { add({ kind: 'image', name: mode === 'own' ? 'Example: a student film poster (invented)' : 'Example: a frame from a dance video (invented)', src: 'data:image/svg+xml,' + encodeURIComponent(mode === 'own' ? POSTER : DANCE) }); const n = $('media').firstChild; look([() => Recognise.image(n)]); };
+  $('example').onclick = () => { add({ kind: 'image', name: mode === 'own' ? 'Example: a student film poster (invented)' : 'Example: a frame from a dance video (invented)', src: 'data:image/svg+xml,' + encodeURIComponent(mode === 'own' ? POSTER : DANCE) }); const n = $('media').firstChild; look([() => Recognise.image(n), () => Recognise.look(n)]); };
   $('change').onclick = () => { clear(); $('link').focus(); };
   $('copy').onclick = async () => {
     const t = [document.title, mat.href || mat.name, 'Plan: ' + USES[mode].find(x => x[0] === use)[1]];

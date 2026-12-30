@@ -2,10 +2,14 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src blob: data:; media-src blob:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; manifest-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src blob:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'none'; base-uri 'none'; worker-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#24272b">
 <title>AI rights workbench</title>
 </head>
 <body class="home">
@@ -16,7 +20,9 @@
 <a class="door own" href="check.html#own"><svg viewBox="0 0 200 130" aria-hidden="true"><rect x="22" y="14" width="156" height="102" rx="5" fill="#f3b73b"/><rect x="34" y="26" width="132" height="66" fill="#24272b"/><path d="M34 92l38-38 26 24 18-16 50 30z" fill="#4d8a8f"/><circle cx="138" cy="46" r="10" fill="#f6efe2"/><path d="M34 99h132v6H34z" fill="#24272b" opacity=".35"/><path d="M150 72l36-46 13 10-36 46-17 8z" fill="#f6efe2"/><path d="M150 72l13 10-17 8z" fill="#24272b"/><path d="M186 26l5-7 13 10-5 7z" fill="#c1302a"/></svg><strong>My own work</strong><span>Something I made, with or without AI</span></a>
 <a class="door found" href="check.html#found"><svg viewBox="0 0 200 130" aria-hidden="true"><path d="M8 26h184v78H8z" fill="#24272b"/><path d="M16 32h10v8H16zM36 32h10v8H36zM56 32h10v8H56zM76 32h10v8H76zM96 32h10v8H96zM116 32h10v8h-10zM136 32h10v8h-10zM156 32h10v8h-10zM176 32h10v8h-10zM16 90h10v8H16zM36 90h10v8H36zM56 90h10v8H56zM76 90h10v8H76zM96 90h10v8H96zM116 90h10v8h-10zM136 90h10v8h-10zM156 90h10v8h-10zM176 90h10v8h-10z" fill="#f3b73b"/><path d="M14 46h52v38H14z" fill="#c1302a"/><path d="M74 46h52v38H74z" fill="#4d8a8f"/><path d="M134 46h52v38h-52z" fill="#8a6a4f"/><circle cx="104" cy="64" r="34" fill="#f6efe2"/><path d="M80 80l16-20 12 12 8-8 13 14a34 34 0 0 1-49 2z" fill="#4d8a8f"/><circle cx="104" cy="64" r="34" fill="none" stroke="#16181b" stroke-width="7"/><path d="M129 88l28 30" stroke="#16181b" stroke-width="12" stroke-linecap="round"/></svg><strong>Existing work</strong><span>Something I found and want to use or study</span></a>
 </div>
+<div id="getapp" hidden><p id="how"></p><button class="btn main" id="install" hidden>Install the app</button></div>
 <p class="foot">Free to use, with no sign-in. Your files stay in your browser.</p>
 </main>
+<script src="app.js"></script>
 </body>
 </html>

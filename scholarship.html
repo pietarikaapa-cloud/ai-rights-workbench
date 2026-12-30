@@ -2,15 +2,20 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src blob: data:; media-src blob:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; manifest-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' blob: data:; media-src blob:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; form-action 'none'; base-uri 'none'; worker-src 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#24272b">
 <title>Academic scholarship</title>
 </head>
 <body>
 <header><a class="brand" href="index.html">AI rights workbench</a><nav><a href="law.html">Law</a><a href="scholarship.html">Scholarship</a></nav></header>
 <main class="list"><h1>Academic scholarship</h1><p class="lead">Research to read and cite. If a link asks for payment, look the title up in your university library.</p><nav class="jump" id="jump" aria-label="Topics"></nav><div id="list"></div><p class="foot" id="foot"></p></main>
 <script src="rules.js"></script><script src="lists.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
