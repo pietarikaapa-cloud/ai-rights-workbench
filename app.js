@@ -29,7 +29,7 @@
 <li><strong>Who carries the cost.</strong> AI uses energy and water, and often depends on low-paid people who label and moderate data. It may also change or replace paid creative work.</li>
 <li><strong>Who is responsible.</strong> A few large companies shape many of these systems, but what you make and publish with them is still your decision.</li>
 </ul>
-<p>Before you use AI, it is worth asking whether the task needs it, and whether you would be comfortable telling your audience. <a href="scholarship.html#ai">Read what researchers say about this</a>.</p>
+<p>Before you use AI, it is worth asking whether the task needs it, and whether you would be comfortable telling your audience. <a href="scholarship.html#ethics">Read research on consent, payment and bias</a>.</p>
 </div>`;
   document.body.append(tab);
   tab.querySelector('a').addEventListener('click', () => { tab.open = false; });
