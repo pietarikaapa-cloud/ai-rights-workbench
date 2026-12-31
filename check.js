@@ -3,7 +3,7 @@
   const $ = id => document.getElementById(id);
   const el = (t, text, cls) => { const e = document.createElement(t); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
   const out = (text, href) => { const a = el('a', text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
-  let mode, mat = null, use = null, parts = new Set(), none = false, url = null, turn = 0, touched = new Set(), clues = [];
+  let mode, mat = null, use = null, parts = new Set(), none = false, url = null, turn = 0, touched = new Set(), clues = [], opened = new Set();
 
   function start() {
     mode = location.hash === '#found' ? 'found' : 'own'; const own = mode === 'own';
@@ -36,7 +36,12 @@
   function options(box, list, on, pick) {
     box.replaceChildren(...list.map(([v, t]) => { const b = el('button', t, 'opt'); b.type = 'button'; b.dataset.v = v; b.setAttribute('aria-pressed', on(v)); b.onclick = () => { pick(v); draw(); box.querySelector(`[data-v="${v}"]`).focus({ preventScroll: true }); }; return b; }));
   }
-  const answers = () => [mode === 'own' ? 'mine' : 'work', ...Object.keys(PARTS).filter(p => parts.has(p))].map(p => ({ p, name: p === 'work' && mode === 'found' ? PARTS.work.whole : PARTS[p].name, a: check(p, use) }));
+  /* Most pressing first, with the student's own contribution at the end. */
+  const answers = () => [mode === 'own' ? 'mine' : 'work', ...Object.keys(PARTS).filter(p => parts.has(p))].map(p => ({ p, name: p === 'work' && mode === 'found' ? PARTS.work.whole : PARTS[p].name, a: check(p, use) })).sort((x, y) => (x.p === 'mine') - (y.p === 'mine') || y.a[0] - x.a[0]);
+  function lead(list) {
+    const at = n => list.filter(x => x.p !== 'mine' && x.a[0] === n).map(x => x.p === 'work' && mode === 'found' ? 'the work itself' : BRIEF[x.p]), and = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' and ' + l.at(-1) : l[0], ask = at(2), mind = at(1);
+    return [ask.length && `You need permission for ${and(ask)}.`, mind.length && `There are conditions to meet for ${and(mind)}.`].filter(Boolean).join(' ') || (list.some(x => x.p !== 'mine') ? 'Nothing you ticked looks like a problem for this use.' : 'If it is all your own work, there is no permission to ask for.');
+  }
   const tip = p => p === 'work' && mat.kind === 'link' && ['repost', 'reuse'].includes(use) ? ' Sharing the link or embedding the original is usually safer than uploading a copy.' : '';
 
   function draw() {
@@ -44,13 +49,15 @@
     options($('uses'), USES[mode], v => v === use, v => use = v);
     options($('parts'), [...Object.entries(PARTS).filter(([, x]) => x[mode]).map(([k, x]) => [k, x[mode]]), ['none', 'None of these']], v => v === 'none' ? none : parts.has(v), v => { touched.add(v); if (v === 'none') { none = !none; parts.clear(); } else { none = false; parts.has(v) ? parts.delete(v) : parts.add(v); } });
     const ready = mat && use && (none || parts.size); $('s4').hidden = !ready; $('out').hidden = true; $('done').textContent = ''; if (!ready) return $('cards').replaceChildren();
-    $('cards').replaceChildren(...answers().map(({ p, name, a: [lv, todo, study, uk, eu, word] }) => {
-      const c = el('article'), h = el('header'), g = el('div', null, 'map'), d = el('div', null, 'say');
+    const list = answers(); $('q4').textContent = BEFORE[use]; $('lead').textContent = lead(list);
+    $('cards').replaceChildren(...list.map(({ p, name, a: [lv, todo, study, uk, eu, word] }) => {
+      const c = el('article'), h = el('header'), g = el('div', null, 'map'), d = el('div', null, 'say'), why = el('details'), mine = p === 'mine', t = mine ? 'work' : p;
       h.append(el('h3', name), el('span', word || WORDS[lv], 'pill p' + lv));
-      for (const [place, keys] of [['UK', uk], ['EU', eu]]) { const b = el('div', null, 'branch'), ul = el('ul'); b.append(el('b', place)); keys.forEach(k => { const li = el('li'), a = out(SHORT[k] || LAWS[k][1], LAWS[k][3]); a.title = LAWS[k][2]; li.append(a); ul.append(li); }); b.append(ul); g.append(b); }
-      d.append(el('h4', 'What to do'), el('p', todo + tip(p)), el('h4', p === 'mine' ? 'Good practice' : 'For study and research'), el('p', study));
-      const m = el('p', null, 'more'), t = p === 'mine' ? 'work' : p; m.append(out('More on the law', 'law.html#' + t), out('Read the scholarship', 'scholarship.html#' + (p === 'mine' ? 'ai' : t))); d.append(m);
-      c.append(h, g, d); return c;
+      d.append(el('h4', mine ? 'What you own' : 'What to do'), el('p', todo + tip(p)), el('h4', mine ? 'Good practice' : 'If you only want to study it'), el('p', study));
+      for (const [place, keys] of [['UK', uk], ['EU', eu]]) { const b = el('div', null, 'branch'), ul = el('ul'); b.append(el('b', place)); keys.forEach(k => { const li = el('li'); li.append(out(SHORT[k] || LAWS[k][1], LAWS[k][3]), el('p', LAWS[k][2])); ul.append(li); }); b.append(ul); g.append(b); }
+      const m = el('p', null, 'more'); m.append(out('More on the law', 'law.html#' + t), out('Read the scholarship', 'scholarship.html#' + (mine ? 'ai' : t)));
+      why.append(el('summary', 'Why? The laws behind this'), g, m); why.open = opened.has(p); why.ontoggle = () => why.open ? opened.add(p) : opened.delete(p);
+      c.append(h, d, why); return c;
     }));
   }
 
@@ -76,8 +83,8 @@
   $('example').onclick = () => { add({ kind: 'image', name: mode === 'own' ? 'Example: a student film poster (invented)' : 'Example: a frame from a dance video (invented)', src: 'data:image/svg+xml,' + encodeURIComponent(mode === 'own' ? POSTER : DANCE) }); const n = $('media').firstChild; look([() => Recognise.image(n), () => Recognise.look(n)]); };
   $('change').onclick = () => { clear(); $('link').focus(); };
   $('copy').onclick = async () => {
-    const t = [document.title, mat.href || mat.name, 'Plan: ' + USES[mode].find(x => x[0] === use)[1]];
-    for (const { p, name, a: [lv, todo, study, uk, eu, word] } of answers()) t.push('', `${name}: ${word || WORDS[lv]}`, todo + tip(p), study, ...[...uk, ...eu].map(k => `${LAWS[k][0]}: ${LAWS[k][1]} ${LAWS[k][3]}`));
+    const list = answers(), t = [document.title, mat.href || mat.name, 'Plan: ' + USES[mode].find(x => x[0] === use)[1], '', BEFORE[use] + ': ' + lead(list)];
+    for (const { p, name, a: [lv, todo, study, uk, eu, word] } of list) t.push('', `[ ] ${name}: ${word || WORDS[lv]}`, todo + tip(p), (p === 'mine' ? 'Good practice: ' : 'If you only want to study it: ') + study, 'Laws behind this:', ...[...uk, ...eu].map(k => `${LAWS[k][0]}: ${LAWS[k][1]} ${LAWS[k][3]}`));
     t.push('', `Teaching guide, not legal advice. Law checked on ${CHECKED}.`); $('out').value = t.join('\n');
     try { await navigator.clipboard.writeText($('out').value); $('done').textContent = 'Copied'; } catch { $('out').hidden = false; $('out').select(); $('done').textContent = 'Copy the text below'; }
   };

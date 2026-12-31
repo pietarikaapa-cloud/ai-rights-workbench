@@ -64,6 +64,9 @@ const USES = {
   own: [['class', 'Hand it in as coursework'], ['share', 'Post it online'], ['sell', 'Sell it or make it for a client']],
   found: [['quote', 'Write about it or quote it'], ['reuse', 'Use part of it in my own work'], ['repost', 'Repost it'], ['tool', 'Put it into an AI tool']]
 };
+/* Heading for the results, by use, and how each part is named in the opening sentence. */
+const BEFORE = { class: 'Before you hand it in', share: 'Before you post it', sell: 'Before you sell it', quote: 'Before you quote it', reuse: 'Before you use it', repost: 'Before you repost it', tool: 'Before you put it into an AI tool' };
+const BRIEF = { work: 'someone else’s material', music: 'the music', character: 'the character', logo: 'the logo', person: 'the person’s face or voice', style: 'the artist’s style', ai: 'the AI-made parts' };
 const WORDS = ['Probably fine', 'Conditions apply', 'Permission needed'];
 
 /* Returns the answer for one part: [level, what to do, for study and research, UK laws, EU laws, optional status wording]. */
