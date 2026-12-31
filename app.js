@@ -14,3 +14,24 @@
     addEventListener('appinstalled', () => { box.hidden = true; });
   }
 }
+
+/* The ethics tab at the bottom of every page. Edit the wording here. */
+{
+  const tab = document.createElement('details'); tab.className = 'ethics';
+  tab.innerHTML = `<summary>Made with AI: ethics and checking</summary>
+<div class="ethics-text">
+<h2>This tool was made with AI</h2>
+<p>The pages, legal summaries and reading notes were written with Claude, an AI system made by Anthropic. AI can sound certain and still be wrong, so <strong>everything here needs to be fact-checked</strong>. Compare the advice with the law itself, and read an article before you cite it.</p>
+<h2>Using AI is not value free</h2>
+<ul>
+<li><strong>Whose work it learned from.</strong> The image recognition was trained on hundreds of millions of pictures and captions collected from the internet, which raises the same questions about consent and copyright that this tool asks of you.</li>
+<li><strong>Whose view it reflects.</strong> It mostly knows Western and Japanese characters, global brands, and European or American artists. The legal advice covers only the UK and EU.</li>
+<li><strong>Who carries the cost.</strong> AI uses energy and water, and often depends on low-paid people who label and moderate data. It may also change or replace paid creative work.</li>
+<li><strong>Who is responsible.</strong> A few large companies shape many of these systems, but what you make and publish with them is still your decision.</li>
+</ul>
+<p>Before you use AI, it is worth asking whether the task needs it, and whether you would be comfortable telling your audience. <a href="scholarship.html#ai">Read what researchers say about this</a>.</p>
+</div>`;
+  document.body.append(tab);
+  tab.querySelector('a').addEventListener('click', () => { tab.open = false; });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && tab.open) { tab.open = false; tab.querySelector('summary').focus(); } });
+}

@@ -27,4 +27,6 @@ The site is also an installable app. `qr.png` opens the page with instructions f
 
 To change any wording, law or reading, edit `rules.js`. The date at the top of that file is when the law was last checked.
 
+A tab on every page says the tool was made with AI, asks students to fact-check it and sets out ethical concerns. Its wording is at the end of `app.js`.
+
 This is a simplified teaching guide, not legal advice. The font is Instrument Sans, under the SIL Open Font License.
