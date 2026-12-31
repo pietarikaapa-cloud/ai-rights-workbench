@@ -26,7 +26,7 @@
 <ul>
 <li><strong>Whose work it learned from.</strong> The image recognition was trained on hundreds of millions of pictures and captions collected from the internet, which raises the same questions about consent and copyright that this tool asks of you.</li>
 <li><strong>Whose view it reflects.</strong> It mostly knows Western and Japanese characters, global brands, and European or American artists. The legal advice covers only the UK and EU.</li>
-<li><strong>Who carries the cost.</strong> AI uses energy and water, and often depends on low-paid people who label and moderate data. It may also change or replace paid creative work.</li>
+<li><strong>Who carries the cost.</strong> AI often depends on low-paid people who label and moderate data, and it may change or replace paid creative work. It also uses energy and water. <em>We have left that last claim without a source on purpose: how much does it use, and who says so? Try to fact-check it.</em></li>
 <li><strong>Who is responsible.</strong> A few large companies shape many of these systems, but what you make and publish with them is still your decision.</li>
 </ul>
 <p>Before you use AI, it is worth asking whether the task needs it, and whether you would be comfortable telling your audience. <a href="scholarship.html#ethics">Read research on consent, payment and bias</a>.</p>
